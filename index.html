@@ -1,0 +1,2503 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《愛麗不理 聖誕有你》高科大聖誕晚會報名表單</title>
+
+  <!-- Google Fonts: Noto Serif TC, Noto Sans TC, Cinzel Decorative -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg-deep: #0b1126;
+      --bg-mid: #151c3b;
+      --velvet-red: #a61c31;
+      --velvet-bright: #c8233d;
+      --holly-green: #124e3b;
+      --holly-light: #1b6e53;
+      --gold-light: #f2cf7e;
+      --gold-mid: #d4a442;
+      --gold-deep: #9e7322;
+      --parchment: #fdf8ee;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Noto Sans TC', sans-serif;
+      color: #f8f5ec;
+      background: radial-gradient(circle at 50% 15%, #1d2652 0%, #111834 45%, #080c1c 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .font-serif-tc { font-family: 'Noto Serif TC', serif; }
+    .font-display { font-family: 'Cinzel Decorative', 'Noto Serif TC', serif; }
+
+    /* Fullscreen Canvases */
+    #wonderlandCanvas, #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #wonderlandCanvas { z-index: 1; }
+    #confettiCanvas { z-index: 5000; }
+
+    /* Fairy Lights Garland */
+    .fairy-wire {
+      position: fixed;
+      top: -14px;
+      left: 0;
+      width: 100%;
+      height: 30px;
+      border-bottom: 1.5px solid rgba(242, 207, 126, 0.3);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 12;
+    }
+    .fairy-lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 40px;
+      display: flex;
+      justify-content: space-around;
+      pointer-events: none;
+      z-index: 13;
+    }
+    .bulb {
+      width: 9px;
+      height: 13px;
+      border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+      margin-top: 8px;
+      animation: twinkleBulb 2.2s ease-in-out infinite alternate;
+    }
+    .bulb:nth-child(3n) { background: #f2cf7e; box-shadow: 0 0 12px 4px rgba(242, 207, 126, 0.75); animation-delay: 0.1s; }
+    .bulb:nth-child(3n+1) { background: #f87171; box-shadow: 0 0 12px 4px rgba(248, 113, 113, 0.7); animation-delay: 0.8s; }
+    .bulb:nth-child(3n+2) { background: #6ee7b7; box-shadow: 0 0 12px 4px rgba(110, 231, 183, 0.65); animation-delay: 1.5s; }
+    @keyframes twinkleBulb {
+      0% { opacity: 0.45; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.12); }
+    }
+
+    /* Ambient Cheshire Cat Eyes & Smile */
+    .cheshire-ambient {
+      position: fixed;
+      top: 12%;
+      right: 4%;
+      width: 130px;
+      opacity: 0.14;
+      pointer-events: none;
+      z-index: 2;
+      animation: cheshireFade 7s ease-in-out infinite alternate;
+    }
+    @keyframes cheshireFade {
+      0% { opacity: 0.05; transform: translateY(0px) scale(0.96); }
+      50% { opacity: 0.22; transform: translateY(-6px) scale(1.02); }
+      100% { opacity: 0.08; transform: translateY(2px) scale(0.98); }
+    }
+
+    /* Checkerboard Trim */
+    .checker-ribbon {
+      height: 8px;
+      width: 100%;
+      background-image:
+        linear-gradient(45deg, rgba(242, 207, 126, 0.35) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(242, 207, 126, 0.35) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(242, 207, 126, 0.35) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(242, 207, 126, 0.35) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    }
+
+    /* Gold Shimmer Text */
+    .gold-text {
+      background: linear-gradient(135deg, #fff5d6 0%, #f2cf7e 42%, #d4a442 75%, #fff2c2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 12px rgba(212, 164, 66, 0.3));
+    }
+
+    /* Glass & Parchment Panels */
+    .wonder-card {
+      background: linear-gradient(155deg, rgba(21, 28, 59, 0.88) 0%, rgba(11, 17, 38, 0.94) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(242, 207, 126, 0.38);
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.6), inset 0 0 32px rgba(242, 207, 126, 0.06);
+    }
+
+    .parchment-box {
+      background: linear-gradient(145deg, #fffdf7 0%, #f7ecd6 100%);
+      color: #2b1d14;
+      border: 2px solid #d4a442;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 0 18px rgba(212, 164, 66, 0.2);
+    }
+
+    /* Buttons */
+    .btn-velvet {
+      background: linear-gradient(135deg, #b81d35 0%, #8a1326 55%, #b6832c 100%);
+      background-size: 200% 200%;
+      border: 1.5px solid rgba(242, 207, 126, 0.75);
+      box-shadow: 0 8px 26px rgba(166, 28, 49, 0.45), 0 0 18px rgba(242, 207, 126, 0.22);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-position 0.35s ease;
+    }
+    .btn-velvet:hover {
+      transform: translateY(-2px) scale(1.02);
+      background-position: 100% 50%;
+      box-shadow: 0 12px 34px rgba(166, 28, 49, 0.6), 0 0 26px rgba(242, 207, 126, 0.45);
+    }
+    .btn-velvet:active { transform: translateY(1px) scale(0.98); }
+
+    .btn-ghost {
+      background: rgba(21, 28, 59, 0.72);
+      border: 1.5px solid rgba(242, 207, 126, 0.35);
+      color: #f2cf7e;
+      transition: all 0.2s ease;
+    }
+    .btn-ghost:hover {
+      background: rgba(242, 207, 126, 0.14);
+      border-color: #f2cf7e;
+      color: #fff;
+    }
+
+    /* Selectable Option Card */
+    .opt-card {
+      background: rgba(16, 24, 52, 0.75);
+      border: 1.5px solid rgba(242, 207, 126, 0.26);
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .opt-card:hover {
+      border-color: rgba(242, 207, 126, 0.75);
+      background: rgba(28, 39, 78, 0.85);
+      transform: translateY(-2px);
+    }
+    .opt-card.selected {
+      background: linear-gradient(135deg, rgba(166, 28, 49, 0.38) 0%, rgba(18, 78, 59, 0.42) 100%);
+      border-color: #f2cf7e;
+      box-shadow: 0 0 22px rgba(242, 207, 126, 0.35), inset 0 0 14px rgba(242, 207, 126, 0.15);
+    }
+
+    /* Stage Transitions */
+    .stage {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      width: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 5.5rem 1rem 3rem;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    .stage.active { display: flex; }
+    .stage.visible { opacity: 1; }
+
+    /* Shake Validation */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .animate-shake { animation: shake 0.38s ease-in-out; }
+
+    /* ==================== PORTAL TRANSITION OVERLAY ==================== */
+    #portalOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 6000;
+      background: radial-gradient(circle at 50% 50%, #1d2754 0%, #070b1a 100%);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      perspective: 1200px;
+    }
+    #portalOverlay.active { display: flex; }
+
+    .portal-door-left, .portal-door-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background: linear-gradient(160deg, #162044 0%, #0b1126 65%, #070b1a 100%);
+      border: 3px solid #d4a442;
+      box-shadow: inset 0 0 40px rgba(212, 164, 66, 0.25);
+      transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease 0.9s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+    }
+    .portal-door-left { left: 0; transform-origin: left center; }
+    .portal-door-right { right: 0; transform-origin: right center; }
+
+    #portalOverlay.open .portal-door-left { transform: rotateY(-108deg); opacity: 0.15; }
+    #portalOverlay.open .portal-door-right { transform: rotateY(108deg); opacity: 0.15; }
+
+    .watch-spin {
+      animation: spinWatch 1.8s cubic-bezier(0.3, 0.05, 0.2, 1) forwards;
+    }
+    @keyframes spinWatch {
+      0% { transform: scale(0.5) rotate(0deg); opacity: 0; }
+      35% { transform: scale(1.15) rotate(360deg); opacity: 1; }
+      100% { transform: scale(2.4) rotate(720deg); opacity: 0; }
+    }
+
+    /* ==================== STEP 3: DOLL RUN FORWARD ANIMATION ==================== */
+    .run-arena {
+      position: relative;
+      width: 100%;
+      border-radius: 26px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #0b122b 0%, #17234d 45%, #123632 100%);
+      border: 2px solid rgba(242, 207, 126, 0.45);
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.65);
+    }
+
+    .doll-choice {
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.3s ease, opacity 0.4s ease;
+    }
+    .doll-choice:hover .doll-halo { opacity: 0.95; transform: scale(1.12); }
+    .doll-choice:hover .doll-body-wrap { animation: happyHop 0.48s ease-in-out infinite alternate; }
+
+    .doll-halo {
+      position: absolute;
+      top: 12px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(242, 207, 126, 0.5) 0%, rgba(242, 207, 126, 0) 70%);
+      opacity: 0.18;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+    }
+
+    .doll-body-wrap {
+      animation: idleFloat 2.4s ease-in-out infinite;
+      transform-origin: bottom center;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.5));
+    }
+
+    @keyframes idleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes happyHop {
+      0% { transform: translateY(0) scale(1.02); }
+      100% { transform: translateY(-12px) scale(1.05); }
+    }
+
+    .doll-choice.fade-out {
+      opacity: 0;
+      transform: scale(0.75) translateY(14px);
+      pointer-events: none;
+    }
+
+    /* Running Forward Perspective Animation (Large -> Small into Glowing Arch) */
+    .doll-choice.running-forward {
+      z-index: 30;
+      pointer-events: none;
+      animation: runIntoArch 1.55s cubic-bezier(0.32, 0.04, 0.58, 1) forwards;
+    }
+    .doll-choice.running-forward .doll-body-wrap {
+      animation: runBounce 0.22s ease-in-out infinite alternate !important;
+    }
+    .doll-choice.running-forward .d-leg-l { transform-origin: 86px 170px; animation: strideL 0.22s ease-in-out infinite alternate; }
+    .doll-choice.running-forward .d-leg-r { transform-origin: 114px 170px; animation: strideR 0.22s ease-in-out infinite alternate; }
+    .doll-choice.running-forward .d-arm-l { transform-origin: 68px 118px; animation: armL 0.22s ease-in-out infinite alternate; }
+    .doll-choice.running-forward .d-arm-r { transform-origin: 132px 118px; animation: armR 0.22s ease-in-out infinite alternate; }
+
+    @keyframes strideL { 0% { transform: rotate(-28deg); } 100% { transform: rotate(28deg); } }
+    @keyframes strideR { 0% { transform: rotate(28deg); } 100% { transform: rotate(-28deg); } }
+    @keyframes armL { 0% { transform: rotate(26deg); } 100% { transform: rotate(-26deg); } }
+    @keyframes armR { 0% { transform: rotate(-26deg); } 100% { transform: rotate(26deg); } }
+    @keyframes runBounce {
+      0% { transform: translateY(0) rotate(-3deg); }
+      100% { transform: translateY(-15px) rotate(3deg); }
+    }
+    @keyframes runIntoArch {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      45% { transform: translate(calc(var(--run-x, 0px) * 0.65), -58px) scale(0.72); opacity: 1; }
+      85% { transform: translate(var(--run-x, 0px), -118px) scale(0.42); opacity: 0.95; }
+      100% { transform: translate(var(--run-x, 0px), -145px) scale(0.22); opacity: 0; }
+    }
+
+    .magic-puff {
+      position: absolute;
+      pointer-events: none;
+      z-index: 25;
+      font-size: 14px;
+      animation: puffOut 0.7s ease-out forwards;
+    }
+    @keyframes puffOut {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.6); opacity: 0; }
+    }
+
+    #goldenFlash {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle, #fffbeb 0%, #f2cf7e 45%, rgba(212, 164, 66, 0.95) 100%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 6000;
+      transition: opacity 0.4s ease;
+    }
+    #goldenFlash.on { opacity: 1; }
+
+    /* ==================== STEP 7: MAGIC MIRROR FRAME ==================== */
+    .mirror-frame {
+      background: linear-gradient(180deg, rgba(242, 207, 126, 0.14) 0%, rgba(11, 17, 38, 0.88) 100%);
+      border: 2.5px solid #d4a442;
+      border-radius: 140px 140px 24px 24px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55), inset 0 0 30px rgba(242, 207, 126, 0.18);
+      position: relative;
+    }
+
+    /* ==================== STEP 9: VIP INVITATION CARD ==================== */
+    .invite-3d-wrap { perspective: 1100px; width: 100%; max-width: 500px; }
+    .invite-card {
+      background: linear-gradient(155deg, #fffdf7 0%, #f9efd8 55%, #f1dfb8 100%);
+      color: #2b1b12;
+      border-radius: 24px;
+      padding: 14px;
+      box-shadow: 0 28px 75px rgba(0, 0, 0, 0.7), 0 0 42px rgba(242, 207, 126, 0.32);
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out;
+    }
+    .invite-inner {
+      border: 2.5px solid #c49234;
+      border-radius: 16px;
+      padding: 1.5rem 1.25rem 1.75rem;
+      position: relative;
+      background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.92) 0%, rgba(247, 232, 198, 0.35) 100%);
+    }
+    .invite-inner::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px dashed rgba(158, 115, 34, 0.55);
+      border-radius: 11px;
+      pointer-events: none;
+    }
+    .wax-seal {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #dc2626 0%, #a61c31 58%, #6b0f1d 100%);
+      border: 3px solid #7f1d1d;
+      box-shadow: 0 6px 14px rgba(107, 15, 29, 0.45), inset 0 2px 6px rgba(255, 200, 200, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #f2cf7e;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0.04em;
+    }
+
+    /* Admin Modal Strict Top Layer (Never Covered) */
+    #adminModal {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(6, 10, 20, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    /* Toast Notification */
+    #toastBox {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      z-index: 100000;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #toastBox.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0b1126; }
+    ::-webkit-scrollbar-thumb { background: #3b4675; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #d4a442; }
+  </style>
+</head>
+<body>
+  <!-- Background Snow, Stardust & Floating Alice Symbols Canvas -->
+  <canvas id="wonderlandCanvas"></canvas>
+  <!-- Celebration Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+  <!-- Golden Flash Overlay -->
+  <div id="goldenFlash"></div>
+
+  <!-- Top Fairy Lights -->
+  <div class="fairy-wire"></div>
+  <div class="fairy-lights" aria-hidden="true">
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+  </div>
+
+  <!-- Ambient Cheshire Cat Mysterious Eyes & Smile -->
+  <svg class="cheshire-ambient" viewBox="0 0 180 100" aria-hidden="true">
+    <ellipse cx="52" cy="34" rx="18" ry="10" fill="#f2cf7e" />
+    <ellipse cx="52" cy="34" rx="5" ry="9" fill="#0b1126" />
+    <ellipse cx="128" cy="34" rx="18" ry="10" fill="#f2cf7e" />
+    <ellipse cx="128" cy="34" rx="5" ry="9" fill="#0b1126" />
+    <path d="M24 58 Q90 102 156 58 Q90 80 24 58 Z" fill="#f2cf7e" />
+  </svg>
+
+  <!-- Top Utility Bar: Progress Bar & Admin Button -->
+  <header class="fixed top-3 left-0 right-0 z-50 px-3 sm:px-6 flex items-center justify-between gap-2 pointer-events-none">
+    <!-- Rabbit Progress Bar (Visible on Steps 1-8) -->
+    <div id="progressWrap" class="pointer-events-auto hidden flex-1 max-w-md wonder-card rounded-full px-4 py-2 flex items-center gap-3">
+      <span id="progressStepLabel" class="text-xs font-bold text-amber-200 whitespace-nowrap">Step 1 / 8</span>
+      <div class="relative flex-1 h-2.5 bg-slate-900/90 rounded-full border border-amber-400/30">
+        <div id="progressFill" class="h-full rounded-full bg-gradient-to-r from-red-700 via-amber-400 to-emerald-500 transition-all duration-500" style="width: 12.5%;"></div>
+        <div id="rabbitMarker" class="absolute -top-3.5 -translate-x-1/2 text-base transition-all duration-500 drop-shadow-[0_0_8px_rgba(242,207,126,0.9)]" style="left: 12.5%;" title="白兔茶會進度">🐇</div>
+      </div>
+    </div>
+    <div id="progressSpacer" class="flex-1"></div>
+
+    <!-- Right Controls -->
+    <div class="pointer-events-auto relative z-[200] flex items-center gap-2">
+      <button id="soundToggleBtn" type="button" class="wonder-card px-3 py-1.5 rounded-full text-xs text-amber-200 hover:text-white hover:border-amber-300 transition cursor-pointer flex items-center gap-1">
+        <span id="soundIcon">🔔</span>
+        <span class="hidden sm:inline" id="soundText">音效開</span>
+      </button>
+      <button id="openAdminBtn" type="button" class="wonder-card px-3.5 py-1.5 rounded-full text-xs font-medium text-amber-200 hover:text-white hover:border-amber-300 transition cursor-pointer flex items-center gap-1">
+        <span>🗝️</span>
+        <span>主辦管理</span>
+        <span id="adminBadgeCount" class="ml-0.5 px-1.5 py-0.5 bg-red-800 text-amber-100 rounded-full text-[10px] font-bold">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== PORTAL TRANSITION OVERLAY ==================== -->
+  <div id="portalOverlay" aria-hidden="true">
+    <div class="portal-door-left">
+      <div class="text-center opacity-80">
+        <div class="text-5xl mb-2">♠️ 🎄</div>
+        <div class="w-4 h-4 rounded-full bg-amber-300 shadow-[0_0_16px_#f2cf7e] mx-auto"></div>
+      </div>
+    </div>
+    <div class="portal-door-right">
+      <div class="text-center opacity-80">
+        <div class="text-5xl mb-2">🎄 ♥️</div>
+        <div class="w-4 h-4 rounded-full bg-amber-300 shadow-[0_0_16px_#f2cf7e] mx-auto"></div>
+      </div>
+    </div>
+    <div class="relative z-10 text-center flex flex-col items-center">
+      <div id="portalWatch" class="text-7xl sm:text-8xl mb-4 drop-shadow-[0_0_30px_rgba(242,207,126,0.95)]">⏱️</div>
+      <div class="text-4xl mb-2 animate-bounce">🐇✨</div>
+      <p class="font-serif-tc text-amber-200 text-xl sm:text-2xl tracking-[0.22em] font-bold">正在穿越仙境鑰匙孔…</p>
+    </div>
+  </div>
+
+  <!-- ==================== STEP 0: COVER SCREEN ==================== -->
+  <section id="step0" class="stage active visible">
+    <div class="w-full max-w-2xl wonder-card rounded-3xl overflow-hidden relative">
+      <div class="checker-ribbon"></div>
+      <div class="p-6 sm:p-9 text-center relative">
+        <span class="absolute top-4 left-4 text-amber-300/45 text-xl select-none">♠ 🌹</span>
+        <span class="absolute top-4 right-4 text-amber-300/45 text-xl select-none">🎩 ♥</span>
+
+        <!-- Central Golden Keyhole Wonderland Illustration -->
+        <div class="mx-auto w-56 h-56 sm:w-64 sm:h-64 mb-4 relative flex items-center justify-center">
+          <svg viewBox="0 0 280 280" class="w-full h-full drop-shadow-[0_12px_32px_rgba(242,207,126,0.3)]" aria-hidden="true">
+            <defs>
+              <radialGradient id="khBg" cx="50%" cy="38%" r="58%">
+                <stop offset="0%" stop-color="#28366e" />
+                <stop offset="60%" stop-color="#121a3a" />
+                <stop offset="100%" stop-color="#070c1d" />
+              </radialGradient>
+              <linearGradient id="khGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff5d6" />
+                <stop offset="50%" stop-color="#f2cf7e" />
+                <stop offset="100%" stop-color="#9e7322" />
+              </linearGradient>
+            </defs>
+            <circle cx="140" cy="140" r="128" fill="none" stroke="url(#khGold)" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.75" />
+            <circle cx="140" cy="140" r="118" fill="url(#khBg)" stroke="url(#khGold)" stroke-width="4" />
+
+            <!-- Keyhole Silhouette -->
+            <path d="M140 52 A46 46 0 1 1 112 135 L96 220 L184 220 L168 135 A46 46 0 0 1 140 52 Z" fill="#0d1b36" stroke="url(#khGold)" stroke-width="3.5" />
+
+            <!-- Pocket Watch Moon -->
+            <circle cx="140" cy="92" r="24" fill="#fef3c7" opacity="0.92" />
+            <circle cx="140" cy="92" r="20" fill="none" stroke="#d4a442" stroke-width="1.5" stroke-dasharray="2 3" />
+            <line x1="140" y1="92" x2="140" y2="79" stroke="#9e7322" stroke-width="2" stroke-linecap="round" />
+            <line x1="140" y1="92" x2="151" y2="96" stroke="#a61c31" stroke-width="2" stroke-linecap="round" />
+
+            <!-- Christmas Tree inside Keyhole -->
+            <polygon points="140,115 112,162 168,162" fill="#1b6e53" />
+            <polygon points="140,136 106,184 174,184" fill="#124e3b" />
+            <polygon points="140,158 100,208 180,208" fill="#0d3b2c" />
+            <polygon points="140,104 143,111 150,112 145,117 146,124 140,120 134,124 135,117 130,112 137,111" fill="#fde047" />
+            <circle cx="132" cy="150" r="3.5" fill="#f87171" />
+            <circle cx="150" cy="164" r="3.5" fill="#f2cf7e" />
+            <circle cx="126" cy="178" r="3.5" fill="#f2cf7e" />
+            <circle cx="155" cy="192" r="3.5" fill="#f87171" />
+
+            <!-- White Rabbit with Santa Hat -->
+            <ellipse cx="74" cy="196" rx="14" ry="18" fill="#f8fafc" />
+            <circle cx="76" cy="172" r="11" fill="#f8fafc" />
+            <ellipse cx="70" cy="153" rx="3.5" ry="11" transform="rotate(-12 70 153)" fill="#f8fafc" />
+            <ellipse cx="80" cy="152" rx="3.5" ry="11" transform="rotate(10 80 152)" fill="#f8fafc" />
+            <path d="M68 164 L78 148 L88 164 Z" fill="#c8233d" />
+            <circle cx="78" cy="147" r="3" fill="#fff" />
+
+            <!-- Floating Playing Cards -->
+            <rect x="194" y="84" width="22" height="30" rx="3" transform="rotate(16 205 99)" fill="#fdf8ee" stroke="#d4a442" stroke-width="1.5" />
+            <text x="200" y="105" font-size="13" fill="#a61c31" transform="rotate(16 205 99)">♥</text>
+            <rect x="54" y="88" width="22" height="30" rx="3" transform="rotate(-18 65 103)" fill="#fdf8ee" stroke="#d4a442" stroke-width="1.5" />
+            <text x="60" y="109" font-size="13" fill="#0b1126" transform="rotate(-18 65 103)">♠</text>
+
+            <!-- Mad Hatter Top Hat -->
+            <rect x="122" y="10" width="36" height="24" rx="4" fill="#124e3b" stroke="#f2cf7e" stroke-width="1.5" />
+            <rect x="114" y="30" width="52" height="6" rx="3" fill="#124e3b" stroke="#f2cf7e" stroke-width="1.5" />
+            <rect x="122" y="24" width="36" height="6" fill="#a61c31" />
+            <rect x="145" y="15" width="12" height="10" rx="1.5" fill="#fdf8ee" />
+            <text x="146.5" y="22.5" font-size="6.5" font-weight="bold" fill="#111">10/6</text>
+          </svg>
+        </div>
+
+        <p class="font-display text-amber-300/90 text-xs sm:text-sm tracking-[0.22em] uppercase mb-1">
+          Alice's Christmas Wonderland Party
+        </p>
+        <h1 class="font-serif-tc text-3xl sm:text-5xl font-black gold-text leading-tight mb-4">
+          《愛麗不理 聖誕有你》
+        </h1>
+
+        <p class="text-slate-100/95 text-sm sm:text-base leading-relaxed max-w-xl mx-auto mb-6 bg-slate-900/50 border border-amber-400/25 rounded-2xl p-4">
+          一年一度的聖誕節要到了🎅 快來跟大家一起吃吃喝喝、玩交換禮物，替今年畫下最棒的句點吧！名額有限，趕快填表單卡位，千萬別錯過囉～😋🙌🏻🙌🏻
+        </p>
+
+        <!-- Event Details Card -->
+        <div class="parchment-box rounded-2xl p-4 sm:p-5 text-left max-w-lg mx-auto mb-7 relative">
+          <div class="flex items-center justify-between border-b border-amber-700/25 pb-2 mb-3">
+            <span class="font-serif-tc font-bold text-red-900 text-sm sm:text-base">活動資訊</span>
+            <span class="text-xs font-bold text-amber-800 tracking-widest">♠ ♥ ♣ ♦</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-stone-800 font-medium">
+            <div class="flex items-start gap-2">
+              <span class="shrink-0">📍</span>
+              <div><strong class="text-red-900">地點：</strong>高科大 建工校區 中正堂</div>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="shrink-0">🗓️</span>
+              <div><strong class="text-red-900">活動日期：</strong>12/22 (二) 17:30-21:30</div>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="shrink-0">💳</span>
+              <div><strong class="text-red-900">報名繳費日期：</strong>12/5(六)--12/14(一)</div>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="shrink-0">🏛️</span>
+              <div><strong class="text-red-900">繳費地點：</strong>各系系辦</div>
+            </div>
+            <div class="sm:col-span-2 pt-2 mt-1 border-t border-amber-700/20 flex flex-wrap gap-x-5 gap-y-1 text-xs sm:text-sm">
+              <span>👑 <strong class="text-emerald-900">系會員：</strong>150元</span>
+              <span>🎟️ <strong class="text-red-900">非系會員：</strong>250元</span>
+            </div>
+          </div>
+        </div>
+
+        <button id="startJourneyBtn" type="button" class="btn-velvet text-white font-serif-tc font-bold text-lg sm:text-xl px-9 py-4 rounded-full cursor-pointer tracking-wider">
+          🗝️ 開啟仙境大門・開始報名
+        </button>
+      </div>
+      <div class="checker-ribbon"></div>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 1: DEPARTMENT SELECTION ==================== -->
+  <section id="step1" class="stage">
+    <div class="w-full max-w-2xl wonder-card rounded-3xl p-6 sm:p-8 relative">
+      <div class="text-center mb-6">
+        <p class="text-amber-300/85 text-xs tracking-[0.22em] uppercase mb-1">CHAPTER 01 • WONDERLAND HOUSES</p>
+        <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold gold-text mb-1">請問你的系所是？</h2>
+        <p class="text-slate-300 text-sm">請選擇你的所屬撲克牌陣營（系所）</p>
+      </div>
+
+      <div id="deptGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4"></div>
+
+      <div id="otherDeptWrap" class="hidden mb-4 transition-all">
+        <label for="otherDeptInput" class="block text-xs text-amber-200 mb-1.5 font-medium">請填寫您的系所名稱 *</label>
+        <input id="otherDeptInput" type="text" placeholder="例如：模具系、電機系、化材系…" class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border-2 border-amber-400/50 text-white placeholder-slate-400 focus:outline-none focus:border-amber-300" />
+      </div>
+
+      <p id="errStep1" class="text-rose-300 text-sm text-center min-h-[1.25rem] mb-4"></p>
+
+      <div class="flex items-center justify-between gap-3">
+        <button type="button" onclick="goToStep(0)" class="btn-ghost px-5 py-3 rounded-xl text-sm font-medium cursor-pointer">← 返回封面</button>
+        <button type="button" id="nextStep1Btn" class="btn-velvet px-7 py-3 rounded-xl text-white font-serif-tc font-bold text-base cursor-pointer">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 2: BASIC INFO ==================== -->
+  <section id="step2" class="stage">
+    <div class="w-full max-w-xl wonder-card rounded-3xl p-6 sm:p-8">
+      <div class="text-center mb-6">
+        <p class="text-amber-300/85 text-xs tracking-[0.22em] uppercase mb-1">CHAPTER 02 • GUEST REGISTRY</p>
+        <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold gold-text mb-1">仙境貴賓名冊登記</h2>
+        <p class="text-slate-300 text-sm">請填寫正確資料，以便核對繳費與發送專屬邀請函</p>
+      </div>
+
+      <div class="space-y-4 mb-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="inputClass" class="block text-xs text-amber-200 font-medium mb-1">班級 *</label>
+            <input id="inputClass" type="text" placeholder="例：四車三甲" class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-amber-400/35 text-white placeholder-slate-500 focus:outline-none focus:border-amber-300" />
+          </div>
+          <div>
+            <label for="inputStudentId" class="block text-xs text-amber-200 font-medium mb-1">學號 *</label>
+            <input id="inputStudentId" type="text" placeholder="例：C112XXXXXX" class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-amber-400/35 text-white placeholder-slate-500 focus:outline-none focus:border-amber-300 uppercase" />
+          </div>
+        </div>
+
+        <div>
+          <label for="inputName" class="block text-xs text-amber-200 font-medium mb-1">姓名 *</label>
+          <input id="inputName" type="text" placeholder="請輸入真實姓名" class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-amber-400/35 text-white placeholder-slate-500 focus:outline-none focus:border-amber-300" />
+        </div>
+
+        <div>
+          <label for="inputPhone" class="block text-xs text-amber-200 font-medium mb-1">聯絡電話（手機）*</label>
+          <input id="inputPhone" type="tel" placeholder="例：0912345678" class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-amber-400/35 text-white placeholder-slate-500 focus:outline-none focus:border-amber-300" />
+        </div>
+
+        <div>
+          <label for="inputEmail" class="block text-xs text-amber-200 font-medium mb-1">學校電子信箱（限 @nkust.edu.tw）*</label>
+          <input id="inputEmail" type="email" placeholder="c112xxxxxx@nkust.edu.tw" class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-amber-400/35 text-white placeholder-slate-500 focus:outline-none focus:border-amber-300" />
+        </div>
+      </div>
+
+      <p id="errStep2" class="text-rose-300 text-sm text-center min-h-[1.25rem] mb-4"></p>
+
+      <div class="flex items-center justify-between gap-3">
+        <button type="button" onclick="goToStep(1)" class="btn-ghost px-5 py-3 rounded-xl text-sm font-medium cursor-pointer">← 上一步</button>
+        <button type="button" id="nextStep2Btn" class="btn-velvet px-7 py-3 rounded-xl text-white font-serif-tc font-bold text-base cursor-pointer">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 3: GENDER SELECTION & DOLL RUN ==================== -->
+  <section id="step3" class="stage">
+    <div class="w-full max-w-3xl text-center">
+      <p class="text-amber-300/85 text-xs tracking-[0.22em] uppercase mb-1">CHAPTER 03 • CHOOSE YOUR AVATAR</p>
+      <h2 class="font-serif-tc text-2xl sm:text-4xl font-bold gold-text mb-1">選擇你的仙境派對化身</h2>
+      <p class="text-slate-200/90 text-sm mb-5">點擊選擇穿著本次規定服裝的玩偶，一起往前奔向發光的聖誕仙境拱門！</p>
+
+      <div id="runArena" class="run-arena p-4 sm:p-7 mb-5">
+        <svg viewBox="0 0 800 380" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+          <defs>
+            <radialGradient id="portalArchGlow" cx="50%" cy="35%" r="45%">
+              <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.95" />
+              <stop offset="45%" stop-color="#f2cf7e" stop-opacity="0.48" />
+              <stop offset="100%" stop-color="#0b1126" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx="400" cy="108" r="115" fill="url(#portalArchGlow)" />
+          <path d="M352 162 L352 96 A48 48 0 0 1 448 96 L448 162 Z" fill="#fef3c7" opacity="0.32" stroke="#f2cf7e" stroke-width="3.5" />
+          <polygon points="354,162 446,162 720,380 80,380" fill="#e2e8f0" opacity="0.22" />
+          <polygon points="354,162 400,162 400,220 280,220" fill="#0b1126" opacity="0.45" />
+          <polygon points="400,220 520,220 600,295 400,295" fill="#0b1126" opacity="0.45" />
+          <polygon points="280,220 400,220 400,295 200,295" fill="#fdf8ee" opacity="0.28" />
+          <polygon points="200,295 400,295 400,380 80,380" fill="#0b1126" opacity="0.45" />
+          <polygon points="400,295 600,295 720,380 400,380" fill="#fdf8ee" opacity="0.28" />
+          <ellipse cx="145" cy="185" rx="68" ry="38" fill="#124e3b" opacity="0.85" />
+          <circle cx="122" cy="175" r="5" fill="#c8233d" /><circle cx="155" cy="188" r="5" fill="#fdf8ee" /><circle cx="176" cy="172" r="5" fill="#c8233d" />
+          <ellipse cx="655" cy="185" rx="68" ry="38" fill="#124e3b" opacity="0.85" />
+          <circle cx="628" cy="172" r="5" fill="#fdf8ee" /><circle cx="655" cy="188" r="5" fill="#c8233d" /><circle cx="682" cy="176" r="5" fill="#c8233d" />
+          <rect x="242" y="132" width="24" height="34" rx="3" fill="#fdf8ee" opacity="0.85" />
+          <text x="249" y="154" font-size="14" fill="#a61c31">♥</text>
+          <rect x="534" y="132" width="24" height="34" rx="3" fill="#fdf8ee" opacity="0.85" />
+          <text x="541" y="154" font-size="14" fill="#0b1126">♠</text>
+        </svg>
+
+        <div class="relative z-10 grid grid-cols-2 gap-4 sm:gap-10 items-end pt-14 pb-2">
+          <!-- MALE DOLL -->
+          <div id="maleChoiceCard" class="doll-choice" role="button" tabindex="0" aria-label="選擇男生玩偶">
+            <div class="doll-halo"></div>
+            <div id="maleRunSvgWrap" class="doll-body-wrap w-36 h-48 sm:w-48 sm:h-60"></div>
+            <button type="button" class="mt-2 px-6 sm:px-8 py-2.5 rounded-full bg-gradient-to-r from-emerald-800 to-teal-700 hover:from-emerald-700 hover:to-teal-600 border border-amber-300/80 text-white font-bold tracking-widest shadow-lg cursor-pointer text-sm sm:text-base">
+              👦 男生
+            </button>
+          </div>
+
+          <!-- FEMALE DOLL -->
+          <div id="femaleChoiceCard" class="doll-choice" role="button" tabindex="0" aria-label="選擇女生玩偶">
+            <div class="doll-halo"></div>
+            <div id="femaleRunSvgWrap" class="doll-body-wrap w-36 h-48 sm:w-48 sm:h-60"></div>
+            <button type="button" class="mt-2 px-6 sm:px-8 py-2.5 rounded-full bg-gradient-to-r from-rose-800 to-red-700 hover:from-rose-700 hover:to-red-600 border border-amber-300/80 text-white font-bold tracking-widest shadow-lg cursor-pointer text-sm sm:text-base">
+              👧 女生
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-start">
+        <button type="button" onclick="goToStep(2)" class="btn-ghost px-5 py-2.5 rounded-xl text-sm font-medium cursor-pointer">← 上一步</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 4: DEPARTMENT FEE ==================== -->
+  <section id="step4" class="stage">
+    <div class="w-full max-w-xl wonder-card rounded-3xl p-6 sm:p-8">
+      <div class="text-center mb-6">
+        <p class="text-amber-300/85 text-xs tracking-[0.22em] uppercase mb-1">CHAPTER 04 • ENTRY PASS</p>
+        <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold gold-text mb-1">仙境入場憑證・系學會費確認</h2>
+        <p class="text-slate-300 text-sm">請問您是否為系會員（有繳交本系系學會費）？</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+        <div id="feeYesCard" class="opt-card rounded-2xl p-5 text-center" onclick="selectFee('有繳交系學會費', 150)">
+          <div class="text-3xl mb-2">👑</div>
+          <div class="font-serif-tc font-bold text-lg text-amber-100 mb-1">是（有繳交系學會費）</div>
+          <div class="inline-block px-3 py-1 rounded-full bg-emerald-900/80 border border-emerald-400/50 text-emerald-200 text-sm font-bold">
+            系會員優惠 NT$ 150
+          </div>
+        </div>
+        <div id="feeNoCard" class="opt-card rounded-2xl p-5 text-center" onclick="selectFee('未繳交系學會費', 250)">
+          <div class="text-3xl mb-2">🎟️</div>
+          <div class="font-serif-tc font-bold text-lg text-amber-100 mb-1">否（未繳交系學會費）</div>
+          <div class="inline-block px-3 py-1 rounded-full bg-rose-900/80 border border-rose-400/50 text-rose-200 text-sm font-bold">
+            非系會員 NT$ 250
+          </div>
+        </div>
+      </div>
+
+      <div class="parchment-box rounded-2xl p-4 text-xs sm:text-sm text-stone-800 mb-4 flex items-start gap-3">
+        <span class="text-2xl shrink-0">⏱️</span>
+        <div>
+          <p class="font-bold text-red-900 mb-0.5">白兔的繳費提醒：</p>
+          <p>請於 <strong class="text-red-800">12/5(六)--12/14(一)</strong> 至 <strong class="text-red-800">各系系辦</strong> 完成繳費<span id="feeDynamicAmount" class="font-bold text-amber-900"></span>，才算報名成功喔！</p>
+        </div>
+      </div>
+
+      <p id="errStep4" class="text-rose-300 text-sm text-center min-h-[1.25rem] mb-4"></p>
+
+      <div class="flex items-center justify-between gap-3">
+        <button type="button" onclick="goToStep(3)" class="btn-ghost px-5 py-3 rounded-xl text-sm font-medium cursor-pointer">← 上一步</button>
+        <button type="button" id="nextStep4Btn" class="btn-velvet px-7 py-3 rounded-xl text-white font-serif-tc font-bold text-base cursor-pointer">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 5: GIFT EXCHANGE ==================== -->
+  <section id="step5" class="stage">
+    <div class="w-full max-w-2xl wonder-card rounded-3xl p-6 sm:p-8">
+      <div class="text-center mb-5">
+        <p class="text-amber-300/85 text-xs tracking-[0.22em] uppercase mb-1">CHAPTER 05 • MAD HATTER'S GIFTS</p>
+        <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold gold-text mb-1">瘋帽客的聖誕交換禮物茶會 🎁</h2>
+        <p class="text-slate-300 text-sm">請先詳閱注意事項，再選擇您想參加的項目</p>
+      </div>
+
+      <div class="parchment-box rounded-2xl p-4 sm:p-5 text-xs sm:text-sm text-stone-800 mb-5 space-y-2.5">
+        <div class="font-serif-tc font-bold text-red-900 text-sm sm:text-base border-b border-amber-700/25 pb-1.5">
+          📜 注意事項
+        </div>
+        <p class="leading-relaxed">
+          <strong class="text-emerald-900">👼 天堂禮物：</strong>不能有貼身衣物、食物、生物、易碎物品、違禁品
+        </p>
+        <p class="leading-relaxed">
+          <strong class="text-red-900">😈 地獄禮物：</strong>造型奇葩、佔空間、完全派不上用場、令人摸不著頭緒（注意但不能是垃圾或過期品）
+        </p>
+      </div>
+
+      <p class="text-amber-200 text-sm font-medium mb-3">是否參加聖誕交換禮物？ *</p>
+      <div id="giftOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+        <div class="opt-card rounded-xl p-4 flex items-center gap-3" data-gift="參加 天堂禮物 (250元以上)">
+          <span class="text-2xl">👼</span>
+          <span class="font-medium text-sm sm:text-base">參加 天堂禮物 (250元以上)</span>
+        </div>
+        <div class="opt-card rounded-xl p-4 flex items-center gap-3" data-gift="參加 地獄禮物(100元以上)">
+          <span class="text-2xl">😈</span>
+          <span class="font-medium text-sm sm:text-base">參加 地獄禮物(100元以上)</span>
+        </div>
+        <div class="opt-card rounded-xl p-4 flex items-center gap-3" data-gift="兩個都參加">
+          <span class="text-2xl">✨</span>
+          <span class="font-medium text-sm sm:text-base">兩個都參加</span>
+        </div>
+        <div class="opt-card rounded-xl p-4 flex items-center gap-3" data-gift="不參加交換禮物">
+          <span class="text-2xl">☕</span>
+          <span class="font-medium text-sm sm:text-base">不參加交換禮物</span>
+        </div>
+      </div>
+
+      <p id="errStep5" class="text-rose-300 text-sm text-center min-h-[1.25rem] mb-4"></p>
+
+      <div class="flex items-center justify-between gap-3">
+        <button type="button" onclick="goToStep(4)" class="btn-ghost px-5 py-3 rounded-xl text-sm font-medium cursor-pointer">← 上一步</button>
+        <button type="button" id="nextStep5Btn" class="btn-velvet px-7 py-3 rounded-xl text-white font-serif-tc font-bold text-base cursor-pointer">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 6: DIET & ALLERGIES ==================== -->
+  <section id="step6" class="stage">
+    <div class="w-full max-w-xl wonder-card rounded-3xl p-6 sm:p-8">
+      <div class="text-center mb-6">
+        <p class="text-amber-300/85 text-xs tracking-[0.22em] uppercase mb-1">CHAPTER 06 • TEA PARTY MENU</p>
+        <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold gold-text mb-1">紅心皇后的聖誕茶會餐點 🍰</h2>
+        <p class="text-slate-300 text-sm">讓我們為您準備最合適的派對美食</p>
+      </div>
+
+      <p class="text-amber-200 text-sm font-medium mb-3">供餐 *</p>
+      <div class="grid grid-cols-2 gap-4 mb-6">
+        <div id="dietMeatCard" class="opt-card rounded-2xl p-5 text-center" onclick="selectDiet('葷')">
+          <div class="text-3xl mb-1.5">🍗</div>
+          <div class="font-serif-tc font-bold text-lg">葷</div>
+        </div>
+        <div id="dietVegCard" class="opt-card rounded-2xl p-5 text-center" onclick="selectDiet('素')">
+          <div class="text-3xl mb-1.5">🥗</div>
+          <div class="font-serif-tc font-bold text-lg">素</div>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label for="inputAllergy" class="block text-sm text-amber-200 font-medium mb-1.5">是否有過敏食物（選填）</label>
+        <input id="inputAllergy" type="text" placeholder="例如：甲殼類、堅果、不吃牛等（若無可留空或填「無」）" class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-amber-400/35 text-white placeholder-slate-500 focus:outline-none focus:border-amber-300" />
+      </div>
+
+      <p id="errStep6" class="text-rose-300 text-sm text-center min-h-[1.25rem] mb-4"></p>
+
+      <div class="flex items-center justify-between gap-3">
+        <button type="button" onclick="goToStep(5)" class="btn-ghost px-5 py-3 rounded-xl text-sm font-medium cursor-pointer">← 上一步</button>
+        <button type="button" id="nextStep6Btn" class="btn-velvet px-7 py-3 rounded-xl text-white font-serif-tc font-bold text-base cursor-pointer">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 7: DRESS CODE & MAGIC MIRROR FITTING ROOM ==================== -->
+  <section id="step7" class="stage">
+    <div class="w-full max-w-4xl wonder-card rounded-3xl p-5 sm:p-8">
+      <div class="text-center mb-6">
+        <p class="text-amber-300/85 text-xs tracking-[0.22em] uppercase mb-1">CHAPTER 07 • WONDERLAND DRESS CODE</p>
+        <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold gold-text mb-1">服裝規定・仙境魔鏡更衣間 👔👗</h2>
+        <p class="text-amber-200 text-sm font-medium">盡量要有聖誕元素！！⛄❄️🌟🪄 點擊魔鏡下方按鈕即可切換示範人偶穿搭</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <!-- LEFT MIRROR: MALE OUTFIT -->
+        <div class="mirror-frame p-5 flex flex-col items-center">
+          <span class="text-xs font-bold tracking-widest text-amber-300 mb-2">✦ 男生穿搭示範 ✦</span>
+          <div id="maleMirrorDoll" class="w-44 h-56 flex items-center justify-center mb-3"></div>
+
+          <div class="flex flex-wrap justify-center gap-2 mb-4">
+            <button type="button" id="maleBtnSuit" onclick="setMaleMirrorOutfit('suit')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-400 text-slate-950 cursor-pointer transition">襯衫領帶＋西裝褲</button>
+            <button type="button" id="maleBtnJeans" onclick="setMaleMirrorOutfit('jeans')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-amber-200 border border-amber-400/40 cursor-pointer transition">襯衫領帶＋素色牛仔褲</button>
+          </div>
+
+          <div class="w-full bg-slate-950/65 border border-amber-400/25 rounded-xl p-3.5 text-left text-xs sm:text-sm text-slate-200 space-y-1.5">
+            <p class="font-bold text-amber-300">👦 男生服裝規定：</p>
+            <p>• <strong class="text-white">男生襯衫 加領帶</strong></p>
+            <p>• <strong class="text-white">西裝褲或者素色牛仔褲（長褲）</strong></p>
+          </div>
+        </div>
+
+        <!-- RIGHT MIRROR: FEMALE OUTFIT -->
+        <div class="mirror-frame p-5 flex flex-col items-center">
+          <span class="text-xs font-bold tracking-widest text-amber-300 mb-2">✦ 女生穿搭示範 ✦</span>
+          <div id="femaleMirrorDoll" class="w-44 h-56 flex items-center justify-center mb-3"></div>
+
+          <div class="flex flex-wrap justify-center gap-2 mb-4">
+            <button type="button" id="femBtnBlack" onclick="setFemaleMirrorOutfit('black')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-amber-400 text-slate-950 cursor-pointer transition">經典小黑裙</button>
+            <button type="button" id="femBtnVelvet" onclick="setFemaleMirrorOutfit('velvet')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-amber-200 border border-amber-400/40 cursor-pointer transition">絲絨/緞面/蕾絲洋裝</button>
+            <button type="button" id="femBtnShirt" onclick="setFemaleMirrorOutfit('shirt')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-amber-200 border border-amber-400/40 cursor-pointer transition">襯衫＋牛仔褲</button>
+          </div>
+
+          <div class="w-full bg-slate-950/65 border border-amber-400/25 rounded-xl p-3.5 text-left text-xs sm:text-sm text-slate-200 space-y-1.5">
+            <p class="font-bold text-amber-300">👧 女生服裝規定：</p>
+            <p>• <strong class="text-white">過膝長度的連身洋裝</strong>（例如經典小黑裙、緞面洋裝、蕾絲洋裝或絲絨洋裝）。</p>
+            <p>• 蕾絲及緞帶部分，自行斟酌考量易壞。</p>
+            <p>• <strong class="text-white">女生也可以穿著襯衫、牛仔褲</strong>。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Ticket & Payment Confirmation Summary -->
+      <div class="parchment-box rounded-2xl p-4 text-xs sm:text-sm text-stone-800 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="font-bold text-red-900">🎫 門票繳費確認：</span>
+          <span id="step7FeeSummary" class="font-bold text-amber-900">尚未選擇（請返回 Step 4 確認）</span>
+        </div>
+        <div class="text-xs text-stone-700">
+          繳費期限：<strong>12/5(六)--12/14(一) 各系系辦</strong>
+        </div>
+      </div>
+
+      <!-- Dress Code Acknowledge Checkbox -->
+      <label class="flex items-center justify-center gap-3 p-4 rounded-2xl bg-amber-400/10 border border-amber-400/45 cursor-pointer mb-4 hover:bg-amber-400/15 transition">
+        <input id="dressCodeCheck" type="checkbox" class="w-5 h-5 accent-amber-400 rounded cursor-pointer" />
+        <span class="text-sm sm:text-base font-bold text-amber-100">✨ 我已了解服裝規定與繳費資訊！</span>
+      </label>
+
+      <p id="errStep7" class="text-rose-300 text-sm text-center min-h-[1.25rem] mb-4"></p>
+
+      <div class="flex items-center justify-between gap-3">
+        <button type="button" onclick="goToStep(6)" class="btn-ghost px-5 py-3 rounded-xl text-sm font-medium cursor-pointer">← 上一步</button>
+        <button type="button" id="nextStep7Btn" class="btn-velvet px-7 py-3 rounded-xl text-white font-serif-tc font-bold text-base cursor-pointer">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 8: RULES & FINAL SUBMIT ==================== -->
+  <section id="step8" class="stage">
+    <div class="w-full max-w-2xl wonder-card rounded-3xl p-6 sm:p-8">
+      <div class="text-center mb-5">
+        <p class="text-amber-300/85 text-xs tracking-[0.22em] uppercase mb-1">CHAPTER 08 • QUEEN'S DECREE</p>
+        <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold gold-text mb-1">紅心皇后的仙境公約 📜</h2>
+        <p class="text-slate-300 text-sm">請詳閱並勾選同意以下活動規範</p>
+      </div>
+
+      <div class="flex justify-end mb-3">
+        <button type="button" id="agreeAllBtn" class="px-4 py-1.5 rounded-full bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/60 text-amber-200 text-xs font-bold cursor-pointer transition">
+          ✨ 一鍵全部同意
+        </button>
+      </div>
+
+      <div id="rulesList" class="space-y-2.5 mb-5 text-xs sm:text-sm text-slate-200"></div>
+
+      <div class="mb-4">
+        <label for="inputNotes" class="block text-sm text-amber-200 font-medium mb-1.5">是否有其他問題（選填）</label>
+        <textarea id="inputNotes" rows="2" placeholder="有任何問題或想對主辦單位說的話都可以寫在這裡…" class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-amber-400/35 text-white placeholder-slate-500 focus:outline-none focus:border-amber-300"></textarea>
+      </div>
+
+      <p id="errStep8" class="text-rose-300 text-sm text-center min-h-[1.25rem] mb-4"></p>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="goToStep(7)" class="btn-ghost px-5 py-3 rounded-xl text-sm font-medium cursor-pointer">← 上一步</button>
+        <button type="button" id="finalSubmitBtn" class="btn-velvet flex-1 sm:flex-none px-7 py-3.5 rounded-xl text-white font-serif-tc font-bold text-base cursor-pointer">
+          🎄 施展魔法・完成報名並領取邀請函
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 9: VIP INVITATION CARD ==================== -->
+  <section id="step9" class="stage">
+    <div class="w-full max-w-xl flex flex-col items-center">
+      <div class="invite-3d-wrap mb-6">
+        <div id="vipInviteCard" class="invite-card">
+          <div class="invite-inner text-center">
+            <span class="absolute top-2.5 left-3.5 text-red-800/70 text-sm font-bold">♥</span>
+            <span class="absolute top-2.5 right-3.5 text-slate-900/70 text-sm font-bold">♠</span>
+            <span class="absolute bottom-2.5 left-3.5 text-slate-900/70 text-sm font-bold">♣</span>
+            <span class="absolute bottom-2.5 right-3.5 text-red-800/70 text-sm font-bold">♦</span>
+
+            <p class="font-display text-[11px] tracking-[0.22em] text-amber-800 font-bold uppercase mb-1">
+              ✦ ALICE'S CHRISTMAS WONDERLAND VIP ✦
+            </p>
+            <h2 class="font-serif-tc text-2xl sm:text-3xl font-black text-red-900 mb-3">
+              《愛麗不理 聖誕有你》
+            </h2>
+
+            <div class="mx-auto w-24 h-24 rounded-full bg-gradient-to-b from-slate-900 to-indigo-950 border-[3px] border-amber-500 shadow-md flex items-center justify-center overflow-hidden mb-3">
+              <div id="invDollBadge" class="w-20 h-24 mt-2"></div>
+            </div>
+
+            <p class="font-serif-tc text-xl sm:text-2xl font-bold text-amber-950 mb-1">
+              親愛的 <span id="invName" class="text-red-800 underline decoration-amber-500/60 underline-offset-4">貴賓</span>
+            </p>
+            <p id="invIdentity" class="text-xs sm:text-sm text-stone-600 font-medium mb-4">系所 / 班級 / 學號</p>
+
+            <div class="bg-amber-50/90 border border-amber-600/35 rounded-xl p-4 text-left text-xs sm:text-sm text-stone-800 space-y-2 mb-4">
+              <div class="flex justify-between items-center border-b border-amber-600/20 pb-1.5">
+                <span class="font-bold text-red-900">🎫 專屬入場編號</span>
+                <span id="invCode" class="font-mono font-black text-amber-900 tracking-wider">ALICE-1222-0000</span>
+              </div>
+              <div><strong class="text-red-900">🗓️ 活動日期：</strong>12/22 (二) 17:30-21:30</div>
+              <div><strong class="text-red-900">📍 活動地點：</strong>高科大 建工校區 中正堂</div>
+              <div><strong class="text-red-900">💳 繳費資訊：</strong>12/5(六)--12/14(一) 各系系辦（應繳 <strong id="invFee" class="text-red-800">NT$ 150</strong>）</div>
+              <div><strong class="text-red-900">🎁 交換禮物：</strong><span id="invGift"></span></div>
+              <div><strong class="text-red-900">🍰 供餐飲食：</strong><span id="invDiet"></span></div>
+            </div>
+
+            <div class="flex items-center justify-between px-2">
+              <div class="text-left">
+                <p class="font-serif-tc text-xs font-bold text-stone-700">高科大聯合聖誕晚會籌備團隊 敬邀</p>
+                <p class="text-[11px] text-amber-800">請記得穿著 Dress Code 規定服裝出席喔！</p>
+              </div>
+              <div class="wax-seal shrink-0">ALICE<br/>12/22</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 w-full">
+        <button id="downloadInviteBtn" type="button" class="btn-velvet text-white font-serif-tc font-bold px-7 py-3.5 rounded-full cursor-pointer text-sm sm:text-base">
+          📸 下載高畫質專屬邀請函 (PNG)
+        </button>
+        <button id="restartFormBtn" type="button" class="btn-ghost font-medium px-6 py-3.5 rounded-full cursor-pointer text-sm sm:text-base">
+          🔁 重新填寫下一位報名
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="wonder-card px-5 py-3 rounded-full text-sm font-medium text-amber-200 shadow-2xl border border-amber-300/60"></div>
+
+  <!-- ==================== ADMIN MODAL (PASSWORD LOCKED + CLOUD SYNC + EXCEL EXPORT) ==================== -->
+  <div id="adminModal" class="hidden items-center justify-center p-3 sm:p-6">
+    <!-- Lock Screen -->
+    <div id="adminLockScreen" class="wonder-card w-full max-w-md rounded-3xl p-6 sm:p-8 text-center relative">
+      <button id="closeAdminLockBtn" type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 hover:bg-red-900 text-amber-200 flex items-center justify-center cursor-pointer">✕</button>
+      <div class="text-5xl mb-3">🔐</div>
+      <h3 class="font-serif-tc text-xl sm:text-2xl font-bold gold-text mb-1">主辦方身分驗證</h3>
+      <p class="text-xs sm:text-sm text-slate-300 mb-5">請輸入主辦管理密碼以查看全校報名名單與匯出 Excel</p>
+
+      <div class="relative mb-3">
+        <input id="adminPasswordInput" type="password" placeholder="請輸入管理密碼" autocomplete="off" class="w-full pl-4 pr-12 py-3 rounded-xl bg-slate-950/90 border border-amber-400/45 text-white text-center tracking-widest focus:outline-none focus:border-amber-300" />
+        <button id="togglePwdBtn" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-amber-300/80 hover:text-amber-200 text-lg cursor-pointer" title="顯示/隱藏密碼">👁️</button>
+      </div>
+
+      <p id="adminPwdError" class="text-rose-400 text-xs font-medium min-h-[1.25rem] mb-4"></p>
+
+      <button id="unlockAdminBtn" type="button" class="btn-velvet w-full py-3 rounded-xl text-white font-serif-tc font-bold text-base cursor-pointer">
+        🗝️ 解鎖進入後台
+      </button>
+    </div>
+
+    <!-- Unlocked Admin Panel -->
+    <div id="adminPanelContent" class="wonder-card hidden w-full max-w-5xl max-h-[90vh] rounded-3xl flex-col overflow-hidden">
+      <div class="p-4 sm:p-5 border-b border-amber-400/25 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="font-serif-tc text-lg sm:text-xl font-bold gold-text">🗝️ 主辦方後台管理 & 雲端 Excel 同步</h3>
+          <p class="text-xs text-slate-300">
+            目前顯示 <strong id="adminTotalCount" class="text-amber-300">0</strong> 筆報名資料
+            <span id="cloudSyncBadge" class="ml-2 px-2 py-0.5 rounded-full text-[11px] bg-slate-800 text-slate-300">⏳ 檢查雲端狀態…</span>
+          </p>
+        </div>
+        <button id="closeAdminBtn" type="button" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-red-900 text-amber-200 flex items-center justify-center cursor-pointer shrink-0">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-5 flex-1">
+        <!-- Dashboard Summary Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-slate-900/80 border border-amber-400/25 rounded-2xl p-3.5 text-center">
+            <div class="text-xs text-slate-400 mb-1">總報名人數</div>
+            <div id="statTotal" class="font-serif-tc text-2xl font-bold text-amber-300">0</div>
+          </div>
+          <div class="bg-slate-900/80 border border-emerald-400/25 rounded-2xl p-3.5 text-center">
+            <div class="text-xs text-slate-400 mb-1">系會員 (150元)</div>
+            <div id="statPaid150" class="font-serif-tc text-2xl font-bold text-emerald-300">0</div>
+          </div>
+          <div class="bg-slate-900/80 border border-rose-400/25 rounded-2xl p-3.5 text-center">
+            <div class="text-xs text-slate-400 mb-1">非系會員 (250元)</div>
+            <div id="statUnpaid250" class="font-serif-tc text-2xl font-bold text-rose-300">0</div>
+          </div>
+          <div class="bg-slate-900/80 border border-amber-400/35 rounded-2xl p-3.5 text-center">
+            <div class="text-xs text-slate-400 mb-1">預估總金額</div>
+            <div id="statTotalAmount" class="font-serif-tc text-2xl font-bold text-white">$0</div>
+          </div>
+        </div>
+
+        <!-- Export & Refresh Buttons -->
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="refreshCloudBtn" type="button" class="px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-300/60 text-amber-200 text-xs sm:text-sm font-bold cursor-pointer transition">
+            🔄 重新同步雲端試算表名單
+          </button>
+          <button id="exportCsvBtn" type="button" class="btn-velvet px-5 py-2.5 rounded-xl text-white text-xs sm:text-sm font-bold cursor-pointer">
+            📊 一鍵匯出 Excel (.csv / UTF-8 不亂碼)
+          </button>
+          <button id="exportXlsBtn" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 border border-emerald-400/50 text-white text-xs sm:text-sm font-bold cursor-pointer transition">
+            📗 直接下載 Excel 工作表 (.xls)
+          </button>
+          <button id="clearLocalDataBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-rose-900 border border-rose-400/35 text-rose-200 text-xs cursor-pointer transition ml-auto">
+            🗑️ 清空本機測試資料
+          </button>
+        </div>
+
+        <!-- Google Sheets Cloud Sync Box -->
+        <div class="bg-slate-950/75 border border-amber-400/35 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-bold text-amber-300">☁️ Google 試算表（雲端 Excel）雙向同步設定</span>
+            <button id="copyGasCodeBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-300/50 text-amber-200 text-xs font-bold cursor-pointer transition">
+              📋 複製最新雙向同步腳本 (Apps Script)
+            </button>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="gasUrlInput" type="url" placeholder="貼上你的 Google Apps Script 網址 (https://script.google.com/macros/s/.../exec)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-amber-400/30 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-300" />
+            <button id="saveGasUrlBtn" type="button" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm cursor-pointer transition shrink-0">
+              儲存串接網址
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button id="downloadBoundHtmlBtn" type="button" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 border border-emerald-300/60 text-white font-bold text-xs sm:text-sm cursor-pointer transition shadow-lg">
+              📦 一鍵打包下載「已綁定此試算表網址」的 index.html（免改程式碼）
+            </button>
+          </div>
+          <div class="text-[11px] sm:text-xs text-slate-300 leading-relaxed bg-amber-950/30 border border-amber-400/20 rounded-xl p-3 space-y-1">
+            <p class="font-bold text-amber-200">💡 讓全校同學手機填寫都能同步的 2 個檢查點：</p>
+            <p>1. 貼上你的 <code>https://script.google.com/macros/s/.../exec</code> 網址後，點擊上方綠色按鈕<strong>「一鍵打包下載已綁定此試算表網址的 index.html」</strong>，再上傳覆蓋 GitHub 的舊檔即可！</p>
+            <p>2. 確認 Google Apps Script 部署設定中，<strong>「誰可以存取 (Who has access)」</strong>必須設為<strong>「所有人 (Anyone)」</strong>，同學免登入 Google 帳號才能自動寫入。</p>
+          </div>
+        </div>
+
+        <!-- Live Table Preview -->
+        <div class="overflow-x-auto border border-amber-400/25 rounded-2xl">
+          <table class="w-full text-left text-xs whitespace-nowrap">
+            <thead class="bg-slate-900/95 text-amber-300 border-b border-amber-400/25">
+              <tr>
+                <th class="p-3">報名時間</th>
+                <th class="p-3">專屬編號</th>
+                <th class="p-3">系所</th>
+                <th class="p-3">班級</th>
+                <th class="p-3">學號</th>
+                <th class="p-3">姓名</th>
+                <th class="p-3">電話</th>
+                <th class="p-3">學校信箱</th>
+                <th class="p-3">性別</th>
+                <th class="p-3">系學會費</th>
+                <th class="p-3">應繳金額</th>
+                <th class="p-3">交換禮物</th>
+                <th class="p-3">供餐</th>
+                <th class="p-3">過敏原</th>
+                <th class="p-3">其他問題/備註</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody" class="divide-y divide-slate-800 text-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 【已綁定】全校同學填寫將自動即時寫入您的 Google 試算表並雙向同步後台
+    // =========================================================================
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw-c6ZkYFo5JnMWuAc-l_39GVTXE1PyzMs_pYvV1G0hxH8c5FseCaciTQxUsRj3hqjW/exec";
+
+    // 主辦方管理密碼
+    const ADMIN_PASSWORD = "20261222";
+
+    (function () {
+      const STORAGE_KEY = "alice_xmas_2026_registrations";
+      const GAS_KEY = "alice_xmas_2026_gas_url";
+
+      const DEPARTMENTS = [
+        "車輛系", "金資系", "能源系", "觀光系", "財稅系",
+        "國企系", "土木系", "電子系", "資工系", "機械系", "其他"
+      ];
+
+      const RULES = [
+        "1. 活動日期為 12/22 (二) 17:30-21:30，地點為高科大建工校區中正堂，請準時報到入場。",
+        "2. 報名後請務必於 12/5(六)--12/14(一) 至各系系辦完成繳費（系會員 150 元／非系會員 250 元），逾期視同放棄。",
+        "3. 活動當天請配合本次服裝規定（Dress Code），盡量搭配聖誕元素共襄盛舉。",
+        "4. 參加交換禮物者請務必遵守天堂／地獄禮物規範，嚴禁攜帶違禁品、垃圾或過期品。",
+        "5. 場內禁止攜帶危險物品，請愛護中正堂場地設備，並配合現場工作人員引導。",
+        "6. 主辦單位保留活動內容調整與最終解釋之權利。"
+      ];
+
+      const GAS_SCRIPT_TEMPLATE = `function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow([
+      "報名時間", "專屬編號", "系所", "班級", "學號", "姓名",
+      "電話", "學校信箱", "性別", "系學會費", "應繳金額",
+      "交換禮物", "供餐", "過敏原", "服裝確認", "其他問題/備註"
+    ]);
+  }
+  sheet.appendRow([
+    data.timestamp, data.vipCode, data.dept, data.className, data.studentId, data.name,
+    "'" + data.phone, data.email, data.gender, data.feeStatus, data.feeAmount,
+    data.giftOption, data.diet, data.allergy, data.dressConfirmed, data.notes
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({ status: "ok" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var lastRow = sheet.getLastRow();
+  var rows = [];
+  if (lastRow >= 2) {
+    var values = sheet.getRange(2, 1, lastRow - 1, 16).getValues();
+    for (var i = values.length - 1; i >= 0; i--) {
+      var r = values[i];
+      rows.push({
+        timestamp: r[0] ? String(r[0]) : "",
+        vipCode: r[1] ? String(r[1]) : "",
+        dept: r[2] ? String(r[2]) : "",
+        className: r[3] ? String(r[3]) : "",
+        studentId: r[4] ? String(r[4]) : "",
+        name: r[5] ? String(r[5]) : "",
+        phone: r[6] ? String(r[6]).replace(/^'/, "") : "",
+        email: r[7] ? String(r[7]) : "",
+        gender: r[8] ? String(r[8]) : "",
+        feeStatus: r[9] ? String(r[9]) : "",
+        feeAmount: Number(r[10]) || 0,
+        giftOption: r[11] ? String(r[11]) : "",
+        diet: r[12] ? String(r[12]) : "",
+        allergy: r[13] ? String(r[13]) : "",
+        dressConfirmed: r[14] ? String(r[14]) : "已確認",
+        notes: r[15] ? String(r[15]) : ""
+      });
+    }
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: "ok", rows: rows }))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+      const formState = {
+        dept: "",
+        otherDept: "",
+        className: "",
+        studentId: "",
+        name: "",
+        phone: "",
+        email: "",
+        gender: "",
+        feeStatus: "",
+        feeAmount: 0,
+        giftOption: "",
+        diet: "",
+        allergy: "",
+        dressConfirmed: false,
+        notes: "",
+        vipCode: ""
+      };
+
+      let soundEnabled = true;
+      let audioCtx = null;
+      let isRunningDoll = false;
+      let clearConfirmPending = false;
+      let toastTimer = null;
+      let cloudRecordsCache = null;
+
+      function getGasUrl() {
+        const defaultUrl = (DEFAULT_GAS_URL || "").trim();
+        if (defaultUrl) return defaultUrl;
+        try {
+          return (localStorage.getItem(GAS_KEY) || "").trim();
+        } catch (e) {
+          return "";
+        }
+      }
+
+      // ==================== SOUND SYNTHESIZER (WEB AUDIO API) ====================
+      function getAudioCtx() {
+        if (!soundEnabled) return null;
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) audioCtx = new AudioContextClass();
+          }
+          if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+          return audioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playTone(freq, duration, type = "sine", vol = 0.08, delay = 0) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + delay + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + duration + 0.02);
+        } catch (e) {}
+      }
+
+      function playClick() {
+        playTone(660, 0.09, "triangle", 0.06, 0);
+        playTone(990, 0.12, "sine", 0.05, 0.04);
+      }
+
+      function playMagicOpen() {
+        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+        notes.forEach((n, i) => playTone(n, 0.35, "sine", 0.07, i * 0.08));
+      }
+
+      function playRunSound() {
+        const notes = [440, 523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+        notes.forEach((n, i) => playTone(n, 0.16, "triangle", 0.06, i * 0.12));
+      }
+
+      document.getElementById("soundToggleBtn").addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        document.getElementById("soundIcon").textContent = soundEnabled ? "🔔" : "🔕";
+        document.getElementById("soundText").textContent = soundEnabled ? "音效開" : "靜音";
+        if (soundEnabled) playClick();
+      });
+
+      // ==================== TOAST NOTIFICATION ====================
+      function showToast(msg) {
+        const box = document.getElementById("toastBox");
+        box.textContent = msg;
+        box.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.remove("show"), 3200);
+      }
+
+      // ==================== DRESSED-UP SVG DOLL GENERATORS ====================
+      function getMaleDollSVG(pantsStyle = "suit") {
+        const pantsColor = pantsStyle === "jeans" ? "#2c5a8a" : "#1f2430";
+        const shoeColor = pantsStyle === "jeans" ? "#4b2e1e" : "#111827";
+        return `
+          <svg viewBox="0 0 200 230" class="w-full h-full">
+            <g class="d-leg-l">
+              <rect x="80" y="160" width="15" height="44" rx="6" fill="${pantsColor}" />
+              <ellipse cx="85" cy="206" rx="12" ry="6" fill="${shoeColor}" />
+            </g>
+            <g class="d-leg-r">
+              <rect x="105" y="160" width="15" height="44" rx="6" fill="${pantsColor}" />
+              <ellipse cx="115" cy="206" rx="12" ry="6" fill="${shoeColor}" />
+            </g>
+            <g class="d-arm-l">
+              <path d="M68 116 Q50 135 55 154" fill="none" stroke="#f8fafc" stroke-width="14" stroke-linecap="round" />
+              <circle cx="55" cy="156" r="7" fill="#fde2c4" />
+            </g>
+            <g class="d-arm-r">
+              <path d="M132 116 Q150 135 145 154" fill="none" stroke="#f8fafc" stroke-width="14" stroke-linecap="round" />
+              <circle cx="145" cy="156" r="7" fill="#fde2c4" />
+            </g>
+            <rect x="68" y="106" width="64" height="58" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+            <polygon points="84,106 100,120 92,106" fill="#e2e8f0" />
+            <polygon points="116,106 100,120 108,106" fill="#e2e8f0" />
+            <polygon points="96,114 104,114 107,150 100,158 93,150" fill="#a61c31" />
+            <line x1="95" y1="128" x2="105" y2="124" stroke="#f2cf7e" stroke-width="1.8" />
+            <line x1="94" y1="140" x2="106" y2="136" stroke="#f2cf7e" stroke-width="1.8" />
+            <rect x="68" y="156" width="64" height="8" fill="#1e1b18" />
+            <rect x="94" y="155" width="12" height="10" rx="2" fill="#f2cf7e" />
+            <path d="M104 162 Q118 175 126 164" fill="none" stroke="#f2cf7e" stroke-width="1.8" stroke-dasharray="2 2" />
+            <circle cx="120" cy="126" r="3" fill="#dc2626" />
+            <ellipse cx="116" cy="124" rx="4" ry="2" transform="rotate(-25 116 124)" fill="#15803d" />
+            <ellipse cx="124" cy="124" rx="4" ry="2" transform="rotate(25 124 124)" fill="#15803d" />
+            <circle cx="100" cy="74" r="33" fill="#fde2c4" />
+            <path d="M67 66 Q82 42 100 47 Q120 42 133 66 Q118 55 104 62 Q92 54 78 62 Z" fill="#3b2618" />
+            <circle cx="87" cy="77" r="3.8" fill="#1e293b" />
+            <circle cx="88.3" cy="75.7" r="1.3" fill="#fff" />
+            <circle cx="113" cy="77" r="3.8" fill="#1e293b" />
+            <circle cx="114.3" cy="75.7" r="1.3" fill="#fff" />
+            <ellipse cx="77" cy="85" rx="5" ry="3" fill="#fda4af" opacity="0.75" />
+            <ellipse cx="123" cy="85" rx="5" ry="3" fill="#fda4af" opacity="0.75" />
+            <path d="M93 88 Q100 94 107 88" fill="none" stroke="#854d0e" stroke-width="2.4" stroke-linecap="round" />
+            <rect x="82" y="20" width="36" height="26" rx="4" transform="rotate(-6 100 33)" fill="#124e3b" stroke="#f2cf7e" stroke-width="1.5" />
+            <rect x="74" y="42" width="52" height="7" rx="3.5" transform="rotate(-6 100 45)" fill="#124e3b" stroke="#f2cf7e" stroke-width="1.5" />
+            <rect x="82" y="36" width="36" height="6" transform="rotate(-6 100 39)" fill="#a61c31" />
+          </svg>
+        `;
+      }
+
+      function getFemaleDollSVG(style = "black") {
+        if (style === "shirt") {
+          return `
+            <svg viewBox="0 0 200 230" class="w-full h-full">
+              <ellipse cx="100" cy="84" rx="40" ry="36" fill="#4a2b18" />
+              <g class="d-leg-l">
+                <rect x="80" y="162" width="14" height="42" rx="6" fill="#2c5a8a" />
+                <ellipse cx="85" cy="206" rx="11" ry="6" fill="#a61c31" />
+              </g>
+              <g class="d-leg-r">
+                <rect x="106" y="162" width="14" height="42" rx="6" fill="#2c5a8a" />
+                <ellipse cx="115" cy="206" rx="11" ry="6" fill="#a61c31" />
+              </g>
+              <g class="d-arm-l">
+                <path d="M70 116 Q52 135 57 154" fill="none" stroke="#fdf8ee" stroke-width="13" stroke-linecap="round" />
+                <circle cx="57" cy="156" r="6.5" fill="#fde2c4" />
+              </g>
+              <g class="d-arm-r">
+                <path d="M130 116 Q148 135 143 154" fill="none" stroke="#fdf8ee" stroke-width="13" stroke-linecap="round" />
+                <circle cx="143" cy="156" r="6.5" fill="#fde2c4" />
+              </g>
+              <rect x="70" y="106" width="60" height="58" rx="16" fill="#fdf8ee" stroke="#e2d9c5" stroke-width="1.5" />
+              <path d="M90 114 L100 122 L110 114" fill="none" stroke="#a61c31" stroke-width="3" stroke-linecap="round" />
+              <circle cx="100" cy="122" r="4" fill="#a61c31" />
+              <rect x="70" y="156" width="60" height="7" fill="#5c3317" />
+              <circle cx="100" cy="74" r="32" fill="#fde2c4" />
+              <path d="M68 68 Q84 42 100 48 Q116 42 132 68 Q118 56 100 60 Q82 56 68 68 Z" fill="#4a2b18" />
+              <circle cx="87" cy="77" r="3.8" fill="#1e293b" /><circle cx="88.3" cy="75.7" r="1.3" fill="#fff" />
+              <circle cx="113" cy="77" r="3.8" fill="#1e293b" /><circle cx="114.3" cy="75.7" r="1.3" fill="#fff" />
+              <ellipse cx="77" cy="85" rx="5.2" ry="3" fill="#fda4af" opacity="0.82" />
+              <ellipse cx="123" cy="85" rx="5.2" ry="3" fill="#fda4af" opacity="0.82" />
+              <path d="M93 88 Q100 94 107 88" fill="none" stroke="#854d0e" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M84 44 Q100 32 100 46 Q100 32 116 44 Q104 54 100 48 Q96 54 84 44 Z" fill="#a61c31" stroke="#f2cf7e" stroke-width="1.2" />
+              <circle cx="100" cy="46" r="4" fill="#f2cf7e" />
+            </svg>
+          `;
+        }
+
+        const dressMain = style === "velvet" ? "#8f162a" : "#181c28";
+        const dressRibbon = style === "velvet" ? "#f2cf7e" : "#a61c31";
+        const laceColor = style === "velvet" ? "#f9e6b3" : "#e2e8f0";
+
+        return `
+          <svg viewBox="0 0 200 230" class="w-full h-full">
+            <ellipse cx="100" cy="86" rx="41" ry="36" fill="#4a2b18" />
+            <g class="d-leg-l">
+              <rect x="83" y="182" width="11" height="22" rx="5" fill="#fde2c4" />
+              <ellipse cx="86" cy="206" rx="10" ry="5.5" fill="#111827" />
+            </g>
+            <g class="d-leg-r">
+              <rect x="106" y="182" width="11" height="22" rx="5" fill="#fde2c4" />
+              <ellipse cx="114" cy="206" rx="10" ry="5.5" fill="#111827" />
+            </g>
+            <g class="d-arm-l">
+              <path d="M72 116 Q54 134 59 152" fill="none" stroke="${dressMain}" stroke-width="12" stroke-linecap="round" />
+              <circle cx="59" cy="154" r="6.5" fill="#fde2c4" />
+            </g>
+            <g class="d-arm-r">
+              <path d="M128 116 Q146 134 141 152" fill="none" stroke="${dressMain}" stroke-width="12" stroke-linecap="round" />
+              <circle cx="141" cy="154" r="6.5" fill="#fde2c4" />
+            </g>
+            <path d="M75 108 L125 108 L144 186 L56 186 Z" fill="${dressMain}" stroke="rgba(242,207,126,0.35)" stroke-width="1.5" />
+            <path d="M56 186 Q67 193 78 186 Q89 193 100 186 Q111 193 122 186 Q133 193 144 186" fill="none" stroke="${laceColor}" stroke-width="3.2" stroke-linecap="round" />
+            <rect x="70" y="132" width="60" height="8" rx="3" fill="${dressRibbon}" />
+            <circle cx="100" cy="136" r="5" fill="${dressRibbon}" stroke="#fdf8ee" stroke-width="1" />
+            <path d="M80 108 Q100 120 120 108" fill="none" stroke="${laceColor}" stroke-width="2.5" />
+            <circle cx="100" cy="74" r="32" fill="#fde2c4" />
+            <path d="M68 68 Q84 42 100 48 Q116 42 132 68 Q118 56 100 60 Q82 56 68 68 Z" fill="#4a2b18" />
+            <circle cx="87" cy="77" r="3.8" fill="#1e293b" /><circle cx="88.3" cy="75.7" r="1.3" fill="#fff" />
+            <circle cx="113" cy="77" r="3.8" fill="#1e293b" /><circle cx="114.3" cy="75.7" r="1.3" fill="#fff" />
+            <ellipse cx="77" cy="85" rx="5.2" ry="3" fill="#fda4af" opacity="0.82" />
+            <ellipse cx="123" cy="85" rx="5.2" ry="3" fill="#fda4af" opacity="0.82" />
+            <path d="M93 88 Q100 94 107 88" fill="none" stroke="#854d0e" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M82 43 Q100 30 100 46 Q100 30 118 43 Q104 54 100 48 Q96 54 82 43 Z" fill="#a61c31" stroke="#f2cf7e" stroke-width="1.2" />
+            <circle cx="100" cy="46" r="4" fill="#f2cf7e" />
+          </svg>
+        `;
+      }
+
+      // ==================== NAVIGATION & PROGRESS BAR ====================
+      window.goToStep = function (stepNum) {
+        document.querySelectorAll(".stage").forEach((s) => {
+          s.classList.remove("visible", "active");
+        });
+        const target = document.getElementById(`step${stepNum}`);
+        if (!target) return;
+        target.classList.add("active");
+        void target.offsetWidth;
+        target.classList.add("visible");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        const pWrap = document.getElementById("progressWrap");
+        const pSpacer = document.getElementById("progressSpacer");
+        if (stepNum >= 1 && stepNum <= 8) {
+          pWrap.classList.remove("hidden");
+          pSpacer.classList.add("hidden");
+          const pct = (stepNum / 8) * 100;
+          document.getElementById("progressStepLabel").textContent = `Step ${stepNum} / 8`;
+          document.getElementById("progressFill").style.width = `${pct}%`;
+          document.getElementById("rabbitMarker").style.left = `${pct}%`;
+        } else {
+          pWrap.classList.add("hidden");
+          pSpacer.classList.remove("hidden");
+        }
+
+        if (stepNum === 3) resetRunArena();
+      };
+
+      // ==================== STEP 0 -> PORTAL TRANSITION -> STEP 1 ====================
+      document.getElementById("startJourneyBtn").addEventListener("click", () => {
+        playMagicOpen();
+        const overlay = document.getElementById("portalOverlay");
+        const watch = document.getElementById("portalWatch");
+        overlay.classList.add("active");
+        overlay.classList.remove("open");
+        watch.classList.remove("watch-spin");
+        void overlay.offsetWidth;
+
+        setTimeout(() => {
+          overlay.classList.add("open");
+          watch.classList.add("watch-spin");
+        }, 120);
+
+        setTimeout(() => {
+          goToStep(1);
+          overlay.classList.remove("active", "open");
+        }, 2050);
+      });
+
+      // ==================== STEP 1: DEPARTMENTS ====================
+      const deptGrid = document.getElementById("deptGrid");
+      const otherDeptWrap = document.getElementById("otherDeptWrap");
+      const otherDeptInput = document.getElementById("otherDeptInput");
+      const suits = ["♠", "♥", "♣", "♦"];
+
+      DEPARTMENTS.forEach((dept, idx) => {
+        const card = document.createElement("div");
+        card.className = "opt-card rounded-xl p-3.5 text-center flex items-center justify-center gap-2 relative";
+        card.innerHTML = `<span class="text-amber-300/75 text-sm">${suits[idx % 4]}</span><span class="font-medium text-sm sm:text-base">${dept}</span>`;
+        card.addEventListener("click", () => {
+          playClick();
+          formState.dept = dept;
+          deptGrid.querySelectorAll(".opt-card").forEach((c) => c.classList.remove("selected"));
+          card.classList.add("selected");
+          document.getElementById("errStep1").textContent = "";
+          if (dept === "其他") {
+            otherDeptWrap.classList.remove("hidden");
+            otherDeptInput.focus();
+          } else {
+            otherDeptWrap.classList.add("hidden");
+          }
+        });
+        deptGrid.appendChild(card);
+      });
+
+      document.getElementById("nextStep1Btn").addEventListener("click", () => {
+        const err = document.getElementById("errStep1");
+        if (!formState.dept) {
+          err.textContent = "✨ 請先選擇你的所屬系所喔！";
+          return;
+        }
+        if (formState.dept === "其他") {
+          const val = otherDeptInput.value.trim();
+          if (!val) {
+            err.textContent = "✨ 選擇「其他」時，請輸入您的系所名稱！";
+            otherDeptInput.focus();
+            return;
+          }
+          formState.otherDept = val;
+        }
+        err.textContent = "";
+        playClick();
+        goToStep(2);
+      });
+
+      // ==================== STEP 2: BASIC INFO ====================
+      document.getElementById("nextStep2Btn").addEventListener("click", () => {
+        const cls = document.getElementById("inputClass").value.trim();
+        const sid = document.getElementById("inputStudentId").value.trim().toUpperCase();
+        const name = document.getElementById("inputName").value.trim();
+        const phone = document.getElementById("inputPhone").value.trim();
+        const email = document.getElementById("inputEmail").value.trim();
+        const err = document.getElementById("errStep2");
+
+        if (!cls || !sid || !name || !phone || !email) {
+          err.textContent = "✨ 請完整填寫班級、學號、姓名、電話與學校電子信箱！";
+          return;
+        }
+        if (!/^09\d{8}$/.test(phone.replace(/[-\s]/g, ""))) {
+          err.textContent = "✨ 請輸入正確的台灣手機號碼格式（例如：0912345678）";
+          return;
+        }
+        if (!/^[a-zA-Z0-9._%+-]+@nkust\.edu\.tw$/i.test(email)) {
+          err.textContent = "✨ 電子信箱結尾必須為 @nkust.edu.tw（例如：c112xxxxxx@nkust.edu.tw）";
+          return;
+        }
+
+        formState.className = cls;
+        formState.studentId = sid;
+        formState.name = name;
+        formState.phone = phone;
+        formState.email = email.toLowerCase();
+        err.textContent = "";
+        playClick();
+        goToStep(3);
+      });
+
+      // ==================== STEP 3: GENDER DOLL RUN FORWARD ====================
+      document.getElementById("maleRunSvgWrap").innerHTML = getMaleDollSVG("suit");
+      document.getElementById("femaleRunSvgWrap").innerHTML = getFemaleDollSVG("black");
+
+      const maleChoiceCard = document.getElementById("maleChoiceCard");
+      const femaleChoiceCard = document.getElementById("femaleChoiceCard");
+      const runArena = document.getElementById("runArena");
+      const goldenFlash = document.getElementById("goldenFlash");
+
+      function resetRunArena() {
+        isRunningDoll = false;
+        maleChoiceCard.classList.remove("fade-out", "running-forward");
+        femaleChoiceCard.classList.remove("fade-out", "running-forward");
+        maleChoiceCard.style.removeProperty("--run-x");
+        femaleChoiceCard.style.removeProperty("--run-x");
+      }
+
+      function spawnMagicPuffs(cardEl) {
+        const aRect = runArena.getBoundingClientRect();
+        const cRect = cardEl.getBoundingClientRect();
+        const startX = cRect.left - aRect.left + cRect.width / 2;
+        const startY = cRect.top - aRect.top + cRect.height * 0.72;
+        const symbols = ["❄️", "✨", "♥", "♠", "⭐"];
+        let n = 0;
+        const iv = setInterval(() => {
+          n++;
+          if (n > 10) { clearInterval(iv); return; }
+          const p = document.createElement("div");
+          p.className = "magic-puff";
+          p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+          p.style.left = `${startX + (Math.random() - 0.5) * 40}px`;
+          p.style.top = `${startY - n * 9}px`;
+          p.style.setProperty("--dx", `${(Math.random() - 0.5) * 70}px`);
+          p.style.setProperty("--dy", `${(Math.random() - 0.5) * 30 - 15}px`);
+          runArena.appendChild(p);
+          setTimeout(() => p.remove(), 750);
+        }, 115);
+      }
+
+      function triggerGenderRun(gender) {
+        if (isRunningDoll) return;
+        isRunningDoll = true;
+        formState.gender = gender;
+        playRunSound();
+
+        const chosen = gender === "男" ? maleChoiceCard : femaleChoiceCard;
+        const other = gender === "男" ? femaleChoiceCard : maleChoiceCard;
+
+        const aRect = runArena.getBoundingClientRect();
+        const cRect = chosen.getBoundingClientRect();
+        const dx = (aRect.left + aRect.width / 2) - (cRect.left + cRect.width / 2);
+        chosen.style.setProperty("--run-x", `${dx}px`);
+
+        other.classList.add("fade-out");
+        chosen.classList.add("running-forward");
+        spawnMagicPuffs(chosen);
+
+        setTimeout(() => goldenFlash.classList.add("on"), 1150);
+        setTimeout(() => {
+          goToStep(4);
+          goldenFlash.classList.remove("on");
+        }, 1600);
+      }
+
+      maleChoiceCard.addEventListener("click", () => triggerGenderRun("男"));
+      femaleChoiceCard.addEventListener("click", () => triggerGenderRun("女"));
+
+      // ==================== STEP 4: DEPARTMENT FEE ====================
+      window.selectFee = function (status, amount) {
+        playClick();
+        formState.feeStatus = status;
+        formState.feeAmount = amount;
+        document.getElementById("feeYesCard").classList.toggle("selected", amount === 150);
+        document.getElementById("feeNoCard").classList.toggle("selected", amount === 250);
+        document.getElementById("feeDynamicAmount").textContent = `（應繳 NT$ ${amount}）`;
+        document.getElementById("step7FeeSummary").textContent = `${status} — 應繳金額 NT$ ${amount}`;
+        document.getElementById("errStep4").textContent = "";
+      };
+
+      document.getElementById("nextStep4Btn").addEventListener("click", () => {
+        if (!formState.feeStatus) {
+          document.getElementById("errStep4").textContent = "✨ 請選擇您是否有繳交系學會費！";
+          return;
+        }
+        playClick();
+        goToStep(5);
+      });
+
+      // ==================== STEP 5: GIFT EXCHANGE ====================
+      const giftCards = document.querySelectorAll("#giftOptions .opt-card");
+      giftCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          playClick();
+          formState.giftOption = card.getAttribute("data-gift");
+          giftCards.forEach((c) => c.classList.remove("selected"));
+          card.classList.add("selected");
+          document.getElementById("errStep5").textContent = "";
+        });
+      });
+
+      document.getElementById("nextStep5Btn").addEventListener("click", () => {
+        if (!formState.giftOption) {
+          document.getElementById("errStep5").textContent = "✨ 請選擇交換禮物參加項目！";
+          return;
+        }
+        playClick();
+        goToStep(6);
+      });
+
+      // ==================== STEP 6: DIET & ALLERGY ====================
+      window.selectDiet = function (diet) {
+        playClick();
+        formState.diet = diet;
+        document.getElementById("dietMeatCard").classList.toggle("selected", diet === "葷");
+        document.getElementById("dietVegCard").classList.toggle("selected", diet === "素");
+        document.getElementById("errStep6").textContent = "";
+      };
+
+      document.getElementById("nextStep6Btn").addEventListener("click", () => {
+        if (!formState.diet) {
+          document.getElementById("errStep6").textContent = "✨ 請選擇您的供餐飲食（葷／素）！";
+          return;
+        }
+        formState.allergy = document.getElementById("inputAllergy").value.trim() || "無";
+        playClick();
+        goToStep(7);
+      });
+
+      // ==================== STEP 7: MAGIC MIRROR DRESS CODE ====================
+      window.setMaleMirrorOutfit = function (type) {
+        playClick();
+        document.getElementById("maleMirrorDoll").innerHTML = getMaleDollSVG(type);
+        const btnSuit = document.getElementById("maleBtnSuit");
+        const btnJeans = document.getElementById("maleBtnJeans");
+        if (type === "suit") {
+          btnSuit.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-400 text-slate-950 cursor-pointer transition";
+          btnJeans.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-amber-200 border border-amber-400/40 cursor-pointer transition";
+        } else {
+          btnJeans.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-400 text-slate-950 cursor-pointer transition";
+          btnSuit.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-amber-200 border border-amber-400/40 cursor-pointer transition";
+        }
+      };
+
+      window.setFemaleMirrorOutfit = function (type) {
+        playClick();
+        document.getElementById("femaleMirrorDoll").innerHTML = getFemaleDollSVG(type);
+        const map = { black: "femBtnBlack", velvet: "femBtnVelvet", shirt: "femBtnShirt" };
+        Object.entries(map).forEach(([k, id]) => {
+          const el = document.getElementById(id);
+          if (k === type) {
+            el.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-amber-400 text-slate-950 cursor-pointer transition";
+          } else {
+            el.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-amber-200 border border-amber-400/40 cursor-pointer transition";
+          }
+        });
+      };
+
+      document.getElementById("maleMirrorDoll").innerHTML = getMaleDollSVG("suit");
+      document.getElementById("femaleMirrorDoll").innerHTML = getFemaleDollSVG("black");
+
+      document.getElementById("nextStep7Btn").addEventListener("click", () => {
+        const checked = document.getElementById("dressCodeCheck").checked;
+        if (!checked) {
+          document.getElementById("errStep7").textContent = "✨ 請勾選確認已了解服裝規定與繳費資訊！";
+          return;
+        }
+        formState.dressConfirmed = true;
+        document.getElementById("errStep7").textContent = "";
+        playClick();
+        goToStep(8);
+      });
+
+      // ==================== STEP 8: RULES, CLOUD SYNC & SUBMIT ====================
+      const rulesList = document.getElementById("rulesList");
+      RULES.forEach((txt, i) => {
+        const label = document.createElement("label");
+        label.className = "flex items-start gap-3 p-3 rounded-xl bg-slate-900/65 border border-amber-400/20 hover:border-amber-400/50 cursor-pointer transition";
+        label.innerHTML = `<input type="checkbox" class="rule-chk mt-0.5 w-4 h-4 accent-amber-400 shrink-0 cursor-pointer" data-idx="${i}" /><span>${txt}</span>`;
+        rulesList.appendChild(label);
+      });
+
+      document.getElementById("agreeAllBtn").addEventListener("click", () => {
+        playClick();
+        document.querySelectorAll(".rule-chk").forEach((c) => (c.checked = true));
+        document.getElementById("errStep8").textContent = "";
+      });
+
+      function generateVipCode() {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        let r = "";
+        for (let i = 0; i < 4; i++) r += chars[Math.floor(Math.random() * chars.length)];
+        return `ALICE-1222-${r}`;
+      }
+
+      function getLocalRegistrations() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function getActiveRegistrations() {
+        if (Array.isArray(cloudRecordsCache)) return cloudRecordsCache;
+        return getLocalRegistrations();
+      }
+
+      function saveLocalRegistration(record) {
+        const list = getLocalRegistrations();
+        list.unshift(record);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {}
+        if (Array.isArray(cloudRecordsCache)) {
+          cloudRecordsCache.unshift(record);
+        }
+        updateAdminBadge();
+      }
+
+      async function syncToGoogleSheets(record) {
+        const gasUrl = getGasUrl();
+        if (!gasUrl) return false;
+        try {
+          await fetch(gasUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(record)
+          });
+          return true;
+        } catch (err) {
+          console.warn("Google Sheets 同步失敗:", err);
+          return false;
+        }
+      }
+
+      async function fetchCloudRegistrations(silent = false) {
+        const gasUrl = getGasUrl();
+        const badge = document.getElementById("cloudSyncBadge");
+        if (!gasUrl) {
+          if (badge) {
+            badge.textContent = "⚠️ 尚未設定雲端網址（目前僅顯示本機紀錄）";
+            badge.className = "ml-2 px-2 py-0.5 rounded-full text-[11px] bg-amber-900/60 text-amber-200";
+          }
+          renderAdminTable();
+          return;
+        }
+
+        if (badge) {
+          badge.textContent = "⏳ 正在從 Google 試算表同步名單…";
+          badge.className = "ml-2 px-2 py-0.5 rounded-full text-[11px] bg-slate-800 text-amber-200";
+        }
+
+        try {
+          const res = await fetch(gasUrl);
+          const data = await res.json();
+          if (data && data.status === "ok" && Array.isArray(data.rows)) {
+            cloudRecordsCache = data.rows;
+            if (badge) {
+              badge.textContent = `✅ 已同步雲端試算表（共 ${data.rows.length} 筆）`;
+              badge.className = "ml-2 px-2 py-0.5 rounded-full text-[11px] bg-emerald-900/80 text-emerald-200";
+            }
+            renderAdminTable();
+            if (!silent) showToast(`✅ 已從 Google 試算表同步 ${data.rows.length} 筆報名資料！`);
+            return;
+          }
+        } catch (e) {
+          console.warn("讀取雲端試算表失敗（可能尚未更新 doGet 版本）:", e);
+        }
+
+        if (badge) {
+          badge.textContent = "📤 已串接寫入試算表（請直接開啟 Google 試算表查看或更新 doGet）";
+          badge.className = "ml-2 px-2 py-0.5 rounded-full text-[11px] bg-sky-900/80 text-sky-200";
+        }
+        renderAdminTable();
+      }
+
+      document.getElementById("finalSubmitBtn").addEventListener("click", async () => {
+        const allChecked = Array.from(document.querySelectorAll(".rule-chk")).every((c) => c.checked);
+        if (!allChecked) {
+          document.getElementById("errStep8").textContent = "✨ 請勾選同意所有活動規定（可點擊右上方「一鍵全部同意」）！";
+          return;
+        }
+        document.getElementById("errStep8").textContent = "";
+        formState.notes = document.getElementById("inputNotes").value.trim() || "無";
+        formState.vipCode = generateVipCode();
+
+        const finalDept = formState.dept === "其他" ? `其他(${formState.otherDept})` : formState.dept;
+        const record = {
+          timestamp: new Date().toLocaleString("zh-TW", { hour12: false }),
+          vipCode: formState.vipCode,
+          dept: finalDept,
+          className: formState.className,
+          studentId: formState.studentId,
+          name: formState.name,
+          phone: formState.phone,
+          email: formState.email,
+          gender: formState.gender,
+          feeStatus: formState.feeStatus,
+          feeAmount: formState.feeAmount,
+          giftOption: formState.giftOption,
+          diet: formState.diet,
+          allergy: formState.allergy,
+          dressConfirmed: "已確認",
+          notes: formState.notes
+        };
+
+        const btn = document.getElementById("finalSubmitBtn");
+        btn.disabled = true;
+        btn.textContent = "✨ 正在傳送報名資料並生成邀請函…";
+
+        saveLocalRegistration(record);
+        const synced = await syncToGoogleSheets(record);
+
+        btn.disabled = false;
+        btn.textContent = "🎄 施展魔法・完成報名並領取邀請函";
+
+        renderInvitation(record);
+        playMagicOpen();
+        goToStep(9);
+        launchConfetti();
+        showToast(synced ? "🎉 報名成功！已自動匯入 Google 試算表" : "🎉 報名成功！專屬燙金邀請函已生成");
+      });
+
+      // ==================== STEP 9: INVITATION CARD & 1080x1560 PNG DOWNLOAD ====================
+      function renderInvitation(rec) {
+        document.getElementById("invName").textContent = rec.name;
+        document.getElementById("invIdentity").textContent = `${rec.dept} ／ ${rec.className} ／ ${rec.studentId}`;
+        document.getElementById("invCode").textContent = rec.vipCode;
+        document.getElementById("invFee").textContent = `NT$ ${rec.feeAmount}`;
+        document.getElementById("invGift").textContent = rec.giftOption;
+        document.getElementById("invDiet").textContent = `${rec.diet}（過敏原：${rec.allergy}）`;
+        document.getElementById("invDollBadge").innerHTML = rec.gender === "男" ? getMaleDollSVG("suit") : getFemaleDollSVG("black");
+      }
+
+      const vipCard = document.getElementById("vipInviteCard");
+      vipCard.addEventListener("mousemove", (e) => {
+        const r = vipCard.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        vipCard.style.transform = `rotateY(${x * 11}deg) rotateX(${-y * 11}deg)`;
+      });
+      vipCard.addEventListener("mouseleave", () => {
+        vipCard.style.transform = "rotateY(0deg) rotateX(0deg)";
+      });
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      document.getElementById("downloadInviteBtn").addEventListener("click", () => {
+        playClick();
+        const c = document.createElement("canvas");
+        c.width = 1080;
+        c.height = 1560;
+        const ctx = c.getContext("2d");
+
+        const bg = ctx.createLinearGradient(0, 0, 1080, 1560);
+        bg.addColorStop(0, "#0b1126");
+        bg.addColorStop(0.5, "#151c3b");
+        bg.addColorStop(1, "#0c2a26");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 1080, 1560);
+
+        for (let i = 0; i < 65; i++) {
+          ctx.beginPath();
+          ctx.arc(Math.random() * 1080, Math.random() * 1560, Math.random() * 3.5 + 1, 0, Math.PI * 2);
+          ctx.fillStyle = i % 3 === 0 ? "rgba(242,207,126,0.55)" : "rgba(255,255,255,0.45)";
+          ctx.fill();
+        }
+
+        const cx = 75, cy = 80, cw = 930, ch = 1400;
+        const pg = ctx.createLinearGradient(cx, cy, cx + cw, cy + ch);
+        pg.addColorStop(0, "#fffdf7");
+        pg.addColorStop(0.55, "#f9efd8");
+        pg.addColorStop(1, "#f1dfb8");
+        ctx.fillStyle = pg;
+        roundRect(ctx, cx, cy, cw, ch, 38);
+        ctx.fill();
+
+        ctx.strokeStyle = "#c49234";
+        ctx.lineWidth = 5;
+        roundRect(ctx, cx + 28, cy + 28, cw - 56, ch - 56, 24);
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(158,115,34,0.55)";
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([10, 7]);
+        roundRect(ctx, cx + 44, cy + 44, cw - 88, ch - 88, 16);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.font = "bold 34px serif";
+        ctx.fillStyle = "#a61c31"; ctx.fillText("♥", cx + 68, cy + 92);
+        ctx.fillStyle = "#0b1126"; ctx.fillText("♠", cx + cw - 98, cy + 92);
+        ctx.fillStyle = "#0b1126"; ctx.fillText("♣", cx + 68, cy + ch - 68);
+        ctx.fillStyle = "#a61c31"; ctx.fillText("♦", cx + cw - 98, cy + ch - 68);
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#92400e";
+        ctx.font = 'bold 24px "Noto Sans TC", sans-serif';
+        ctx.fillText("✦ ALICE'S CHRISTMAS WONDERLAND VIP ✦", 540, 195);
+
+        ctx.fillStyle = "#8a1326";
+        ctx.font = '900 62px "Noto Serif TC", serif';
+        ctx.fillText("《愛麗不理 聖誕有你》", 540, 285);
+
+        ctx.beginPath();
+        ctx.arc(540, 425, 96, 0, Math.PI * 2);
+        ctx.fillStyle = "#111834";
+        ctx.fill();
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = "#d4a442";
+        ctx.stroke();
+        ctx.font = "86px sans-serif";
+        ctx.fillText(formState.gender === "男" ? "🤵" : "👗", 540, 456);
+
+        const finalDept = formState.dept === "其他" ? `其他(${formState.otherDept})` : formState.dept;
+        ctx.fillStyle = "#3b1d0c";
+        ctx.font = 'bold 46px "Noto Serif TC", serif';
+        ctx.fillText(`親愛的 ${formState.name}`, 540, 595);
+
+        ctx.fillStyle = "#57534e";
+        ctx.font = '28px "Noto Sans TC", sans-serif';
+        ctx.fillText(`${finalDept} ／ ${formState.className} ／ ${formState.studentId}`, 540, 648);
+
+        ctx.fillStyle = "rgba(254, 243, 199, 0.8)";
+        ctx.strokeStyle = "rgba(196, 146, 52, 0.5)";
+        ctx.lineWidth = 2.5;
+        roundRect(ctx, 155, 700, 770, 470, 24);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.textAlign = "left";
+        const lx = 195;
+        ctx.fillStyle = "#8a1326";
+        ctx.font = 'bold 30px "Noto Sans TC", sans-serif';
+        ctx.fillText(`🎫 專屬編號：${formState.vipCode}`, lx, 765);
+
+        ctx.fillStyle = "#292524";
+        ctx.font = '27px "Noto Sans TC", sans-serif';
+        ctx.fillText("🗓️ 活動日期：12/22 (二) 17:30-21:30", lx, 830);
+        ctx.fillText("📍 活動地點：高科大 建工校區 中正堂", lx, 890);
+        ctx.fillText("💳 繳費日期：12/5(六)--12/14(一) 各系系辦", lx, 950);
+        ctx.fillStyle = "#a61c31";
+        ctx.font = 'bold 28px "Noto Sans TC", sans-serif';
+        ctx.fillText(`💰 應繳金額：NT$ ${formState.feeAmount}（${formState.feeStatus}）`, lx, 1010);
+
+        ctx.fillStyle = "#292524";
+        ctx.font = '26px "Noto Sans TC", sans-serif';
+        ctx.fillText(`🎁 交換禮物：${formState.giftOption}`, lx, 1072);
+        ctx.fillText(`🍰 供餐飲食：${formState.diet}（過敏原：${formState.allergy}）`, lx, 1130);
+
+        ctx.fillStyle = "#57534e";
+        ctx.font = 'bold 24px "Noto Serif TC", serif';
+        ctx.fillText("高科大聯合聖誕晚會籌備團隊 敬邀", 165, 1300);
+        ctx.font = '21px "Noto Sans TC", sans-serif';
+        ctx.fillStyle = "#92400e";
+        ctx.fillText("請記得穿著 Dress Code 規定服裝出席喔！", 165, 1340);
+
+        ctx.beginPath();
+        ctx.arc(845, 1310, 62, 0, Math.PI * 2);
+        ctx.fillStyle = "#a61c31";
+        ctx.fill();
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = "#6b0f1d";
+        ctx.stroke();
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#f2cf7e";
+        ctx.font = "bold 22px sans-serif";
+        ctx.fillText("ALICE", 845, 1305);
+        ctx.fillText("12/22", 845, 1332);
+
+        const link = document.createElement("a");
+        link.download = `愛麗不理聖誕有你_邀請函_${formState.name}.png`;
+        link.href = c.toDataURL("image/png");
+        link.click();
+        showToast("📸 已開始下載高畫質邀請函！");
+      });
+
+      document.getElementById("restartFormBtn").addEventListener("click", () => {
+        playClick();
+        location.reload();
+      });
+
+      // ==================== ADMIN MODAL, PASSWORD LOCK & EXCEL EXPORT ====================
+      const adminModal = document.getElementById("adminModal");
+      const adminLockScreen = document.getElementById("adminLockScreen");
+      const adminPanelContent = document.getElementById("adminPanelContent");
+      const adminPasswordInput = document.getElementById("adminPasswordInput");
+      const adminPwdError = document.getElementById("adminPwdError");
+      const clearBtn = document.getElementById("clearLocalDataBtn");
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function updateAdminBadge() {
+        const list = getActiveRegistrations();
+        const count = list.length;
+        document.getElementById("adminBadgeCount").textContent = count;
+        document.getElementById("adminTotalCount").textContent = count;
+
+        const paid150 = list.filter((r) => Number(r.feeAmount) === 150).length;
+        const unpaid250 = list.filter((r) => Number(r.feeAmount) === 250).length;
+        const totalAmt = list.reduce((sum, r) => sum + (Number(r.feeAmount) || 0), 0);
+
+        document.getElementById("statTotal").textContent = count;
+        document.getElementById("statPaid150").textContent = paid150;
+        document.getElementById("statUnpaid250").textContent = unpaid250;
+        document.getElementById("statTotalAmount").textContent = `$${totalAmt.toLocaleString()}`;
+      }
+
+      function renderAdminTable() {
+        const list = getActiveRegistrations();
+        const tbody = document.getElementById("adminTableBody");
+        updateAdminBadge();
+        if (!list.length) {
+          tbody.innerHTML = '<tr><td colspan="15" class="p-6 text-center text-slate-400">目前尚無報名紀錄，完成填寫後將立即顯示於此。</td></tr>';
+          return;
+        }
+        tbody.innerHTML = list.map((r) => `
+          <tr class="hover:bg-slate-800/50">
+            <td class="p-3">${escapeHtml(r.timestamp)}</td>
+            <td class="p-3 font-mono text-amber-300">${escapeHtml(r.vipCode)}</td>
+            <td class="p-3">${escapeHtml(r.dept)}</td>
+            <td class="p-3">${escapeHtml(r.className)}</td>
+            <td class="p-3">${escapeHtml(r.studentId)}</td>
+            <td class="p-3 font-bold text-white">${escapeHtml(r.name)}</td>
+            <td class="p-3">${escapeHtml(r.phone)}</td>
+            <td class="p-3">${escapeHtml(r.email)}</td>
+            <td class="p-3">${escapeHtml(r.gender)}</td>
+            <td class="p-3">${escapeHtml(r.feeStatus)}</td>
+            <td class="p-3 text-emerald-300 font-bold">$${escapeHtml(r.feeAmount)}</td>
+            <td class="p-3">${escapeHtml(r.giftOption)}</td>
+            <td class="p-3">${escapeHtml(r.diet)}</td>
+            <td class="p-3">${escapeHtml(r.allergy)}</td>
+            <td class="p-3">${escapeHtml(r.notes)}</td>
+          </tr>
+        `).join("");
+      }
+
+      function resetClearButton() {
+        clearConfirmPending = false;
+        clearBtn.textContent = "🗑️ 清空本機測試資料";
+        clearBtn.className = "px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-rose-900 border border-rose-400/35 text-rose-200 text-xs cursor-pointer transition ml-auto";
+      }
+
+      function openAdminModal() {
+        playClick();
+        resetClearButton();
+        adminPasswordInput.value = "";
+        adminPasswordInput.type = "password";
+        adminPwdError.textContent = "";
+        adminLockScreen.classList.remove("hidden");
+        adminPanelContent.classList.add("hidden");
+        adminPanelContent.classList.remove("flex");
+
+        adminModal.classList.remove("hidden");
+        adminModal.classList.add("flex");
+        document.body.style.overflow = "hidden";
+        setTimeout(() => adminPasswordInput.focus(), 80);
+      }
+
+      function closeAdminModal() {
+        adminModal.classList.add("hidden");
+        adminModal.classList.remove("flex");
+        document.body.style.overflow = "";
+        resetClearButton();
+        adminPasswordInput.value = "";
+        adminPasswordInput.type = "password";
+        adminPwdError.textContent = "";
+        adminLockScreen.classList.remove("hidden");
+        adminPanelContent.classList.add("hidden");
+        adminPanelContent.classList.remove("flex");
+      }
+
+      function attemptUnlockAdmin() {
+        const entered = adminPasswordInput.value.trim();
+        if (entered === ADMIN_PASSWORD) {
+          playMagicOpen();
+          adminPwdError.textContent = "";
+          adminLockScreen.classList.add("hidden");
+          adminPanelContent.classList.remove("hidden");
+          adminPanelContent.classList.add("flex");
+          document.getElementById("gasUrlInput").value = getGasUrl();
+          renderAdminTable();
+          fetchCloudRegistrations(true);
+        } else {
+          adminPwdError.textContent = "❌ 密碼錯誤，請重新輸入！";
+          adminLockScreen.classList.remove("animate-shake");
+          void adminLockScreen.offsetWidth;
+          adminLockScreen.classList.add("animate-shake");
+          adminPasswordInput.select();
+        }
+      }
+
+      document.getElementById("openAdminBtn").addEventListener("click", openAdminModal);
+      document.getElementById("closeAdminBtn").addEventListener("click", closeAdminModal);
+      document.getElementById("closeAdminLockBtn").addEventListener("click", closeAdminModal);
+      document.getElementById("unlockAdminBtn").addEventListener("click", attemptUnlockAdmin);
+
+      adminPasswordInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") attemptUnlockAdmin();
+      });
+
+      document.getElementById("togglePwdBtn").addEventListener("click", () => {
+        adminPasswordInput.type = adminPasswordInput.type === "password" ? "text" : "password";
+      });
+
+      adminModal.addEventListener("click", (e) => {
+        if (e.target === adminModal) closeAdminModal();
+      });
+
+      document.getElementById("refreshCloudBtn").addEventListener("click", () => {
+        playClick();
+        fetchCloudRegistrations(false);
+      });
+
+      document.getElementById("saveGasUrlBtn").addEventListener("click", () => {
+        const url = document.getElementById("gasUrlInput").value.trim();
+        try {
+          localStorage.setItem(GAS_KEY, url);
+        } catch (e) {}
+        showToast(url ? "✅ 已儲存串接網址！請點下方綠色按鈕下載綁定版 index.html 上傳 GitHub" : "已清除本機串接網址");
+        fetchCloudRegistrations(true);
+      });
+
+      document.getElementById("downloadBoundHtmlBtn").addEventListener("click", () => {
+        const url = document.getElementById("gasUrlInput").value.trim();
+        if (!url || !url.startsWith("https://script.google.com/")) {
+          showToast("⚠️ 請先在上方輸入框貼上完整的 https://script.google.com/.../exec 網址！");
+          document.getElementById("gasUrlInput").focus();
+          return;
+        }
+        try {
+          localStorage.setItem(GAS_KEY, url);
+        } catch (e) {}
+
+        const rawHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const safeUrl = url.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+        const boundHtml = rawHtml.replace(
+          /const DEFAULT_GAS_URL = "[^"]*";/,
+          `const DEFAULT_GAS_URL = "${safeUrl}";`
+        );
+
+        const blob = new Blob([boundHtml], { type: "text/html;charset=utf-8" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "index.html";
+        link.click();
+        showToast("🎉 已下載綁定雲端網址的 index.html！請直接上傳覆蓋 GitHub 檔案");
+      });
+
+      document.getElementById("copyGasCodeBtn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(GAS_SCRIPT_TEMPLATE);
+          showToast("📋 已複製最新雙向同步 Apps Script 腳本！");
+        } catch (e) {
+          showToast("複製失敗，請手動選取複製");
+        }
+      });
+
+      // Export UTF-8 BOM CSV for Excel
+      document.getElementById("exportCsvBtn").addEventListener("click", () => {
+        const list = getActiveRegistrations();
+        if (!list.length) { showToast("目前沒有可匯出的報名資料喔！"); return; }
+        const headers = ["報名時間","專屬編號","系所","班級","學號","姓名","電話","學校信箱","性別","系學會費","應繳金額","交換禮物","供餐","過敏原","服裝確認","其他問題/備註"];
+        const rows = list.map((r) => [
+          r.timestamp, r.vipCode, r.dept, r.className, r.studentId, r.name,
+          `="${r.phone}"`, r.email, r.gender, r.feeStatus, r.feeAmount,
+          r.giftOption, r.diet, r.allergy, r.dressConfirmed, r.notes
+        ].map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
+
+        const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `愛麗不理聖誕有你_報名名單_${new Date().toISOString().slice(0, 10)}.csv`;
+        link.click();
+        showToast("📊 已匯出 Excel (.csv) 檔案！");
+      });
+
+      // Export Direct .xls Workbook
+      document.getElementById("exportXlsBtn").addEventListener("click", () => {
+        const list = getActiveRegistrations();
+        if (!list.length) { showToast("目前沒有可匯出的報名資料喔！"); return; }
+        const headers = ["報名時間","專屬編號","系所","班級","學號","姓名","電話","學校信箱","性別","系學會費","應繳金額","交換禮物","供餐","過敏原","服裝確認","其他問題/備註"];
+        let html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body><table border="1"><tr>${headers.map((h) => `<th>${h}</th>`).join("")}</tr>`;
+        list.forEach((r) => {
+          const vals = [r.timestamp, r.vipCode, r.dept, r.className, r.studentId, r.name, `'${r.phone}`, r.email, r.gender, r.feeStatus, r.feeAmount, r.giftOption, r.diet, r.allergy, r.dressConfirmed, r.notes];
+          html += `<tr>${vals.map((v) => `<td>${escapeHtml(v)}</td>`).join("")}</tr>`;
+        });
+        html += "</table></body></html>";
+        const blob = new Blob([html], { type: "application/vnd.ms-excel;charset=utf-8" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `愛麗不理聖誕有你_報名名單_${new Date().toISOString().slice(0, 10)}.xls`;
+        link.click();
+        showToast("📗 已下載 Excel (.xls) 工作表！");
+      });
+
+      clearBtn.addEventListener("click", () => {
+        if (!clearConfirmPending) {
+          clearConfirmPending = true;
+          clearBtn.textContent = "⚠️ 再點一次確認清空";
+          clearBtn.className = "px-4 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-600 border border-amber-300 text-white text-xs font-bold cursor-pointer transition ml-auto";
+          setTimeout(() => {
+            if (clearConfirmPending) resetClearButton();
+          }, 4000);
+        } else {
+          localStorage.removeItem(STORAGE_KEY);
+          cloudRecordsCache = null;
+          resetClearButton();
+          renderAdminTable();
+          showToast("🗑️ 已清空本機報名測試資料");
+        }
+      });
+
+      // ==================== BACKGROUND WONDERLAND CANVAS ====================
+      const wCanvas = document.getElementById("wonderlandCanvas");
+      const wCtx = wCanvas.getContext("2d");
+      let snows = [];
+      let floaters = [];
+
+      function resizeCanvas() {
+        wCanvas.width = window.innerWidth;
+        wCanvas.height = window.innerHeight;
+        const snowCount = Math.min(95, Math.floor((wCanvas.width * wCanvas.height) / 16000));
+        snows = Array.from({ length: snowCount }, () => ({
+          x: Math.random() * wCanvas.width,
+          y: Math.random() * wCanvas.height,
+          r: Math.random() * 2.5 + 0.8,
+          vy: Math.random() * 0.85 + 0.3,
+          vx: Math.random() * 0.4 - 0.2,
+          gold: Math.random() < 0.25,
+          a: Math.random() * 0.6 + 0.25
+        }));
+
+        const symbols = ["♠", "♥", "♣", "♦", "🗝️", "⏱️", "✦"];
+        floaters = Array.from({ length: 16 }, () => ({
+          x: Math.random() * wCanvas.width,
+          y: Math.random() * wCanvas.height,
+          vy: -(Math.random() * 0.35 + 0.15),
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.012,
+          size: Math.random() * 12 + 13,
+          char: symbols[Math.floor(Math.random() * symbols.length)],
+          a: Math.random() * 0.16 + 0.08
+        }));
+      }
+
+      function animateBg() {
+        wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
+
+        for (const s of snows) {
+          s.y += s.vy;
+          s.x += s.vx + Math.sin(s.y * 0.01) * 0.2;
+          if (s.y > wCanvas.height + 5) {
+            s.y = -5;
+            s.x = Math.random() * wCanvas.width;
+          }
+          wCtx.beginPath();
+          wCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          wCtx.fillStyle = s.gold ? `rgba(242, 207, 126, ${s.a})` : `rgba(255, 255, 255, ${s.a})`;
+          wCtx.fill();
+        }
+
+        for (const f of floaters) {
+          f.y += f.vy;
+          f.rot += f.vRot;
+          if (f.y < -30) {
+            f.y = wCanvas.height + 30;
+            f.x = Math.random() * wCanvas.width;
+          }
+          wCtx.save();
+          wCtx.translate(f.x, f.y);
+          wCtx.rotate(f.rot);
+          wCtx.globalAlpha = f.a;
+          wCtx.fillStyle = "#f2cf7e";
+          wCtx.font = `${f.size}px serif`;
+          wCtx.fillText(f.char, -f.size / 2, f.size / 2);
+          wCtx.restore();
+        }
+        requestAnimationFrame(animateBg);
+      }
+
+      // ==================== CONFETTI BURST ====================
+      const cCanvas = document.getElementById("confettiCanvas");
+      const cCtx = cCanvas.getContext("2d");
+      let confs = [];
+      let confRunning = false;
+
+      function launchConfetti() {
+        cCanvas.width = window.innerWidth;
+        cCanvas.height = window.innerHeight;
+        const colors = ["#f2cf7e", "#d4a442", "#a61c31", "#1b6e53", "#ffffff"];
+        confs = Array.from({ length: 90 }, () => ({
+          x: cCanvas.width * 0.5 + (Math.random() - 0.5) * 180,
+          y: cCanvas.height * 0.45,
+          vx: (Math.random() - 0.5) * 13,
+          vy: -(Math.random() * 11 + 5),
+          s: Math.random() * 7 + 4,
+          c: colors[Math.floor(Math.random() * colors.length)],
+          r: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.25,
+          life: 1
+        }));
+        confRunning = true;
+        animateConf();
+      }
+
+      function animateConf() {
+        if (!confRunning) return;
+        cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+        let any = false;
+        for (const p of confs) {
+          p.vy += 0.24;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.r += p.vr;
+          p.life -= 0.011;
+          if (p.life > 0) {
+            any = true;
+            cCtx.save();
+            cCtx.translate(p.x, p.y);
+            cCtx.rotate(p.r);
+            cCtx.globalAlpha = Math.max(0, p.life);
+            cCtx.fillStyle = p.c;
+            cCtx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.65);
+            cCtx.restore();
+          }
+        }
+        if (any) {
+          requestAnimationFrame(animateConf);
+        } else {
+          confRunning = false;
+          cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+        }
+      }
+
+      // ==================== INIT ====================
+      window.addEventListener("resize", resizeCanvas);
+      window.onload = function () {
+        resizeCanvas();
+        animateBg();
+        updateAdminBadge();
+        fetchCloudRegistrations(true);
+      };
+    })();
+  </script>
+</body>
+</html>
