@@ -379,7 +379,100 @@
       position: relative;
     }
 
-    /* ==================== STEP 9: VIP INVITATION CARD ==================== */
+    /* ==================== STEP 9: SEALED ENVELOPE & VIP INVITATION CARD ==================== */
+    .envelope-box {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      min-height: 300px;
+      border-radius: 22px;
+      background: linear-gradient(155deg, #8a1326 0%, #5e0b19 60%, #3d0610 100%);
+      border: 2.5px solid #f2cf7e;
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.72), 0 0 40px rgba(242, 207, 126, 0.28), inset 0 0 28px rgba(242, 207, 126, 0.16);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 1.25rem 1.75rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .envelope-box:hover .envelope-body {
+      transform: translateY(-4px);
+      box-shadow: 0 32px 75px rgba(0, 0, 0, 0.78), 0 0 52px rgba(242, 207, 126, 0.45);
+    }
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 155px;
+      background: linear-gradient(180deg, #b81d35 0%, #7d1022 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 96%);
+      border-top: 2px solid #f2cf7e;
+      transform-origin: top center;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease 0.4s;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .envelope-flap-gold-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 158px;
+      background: rgba(242, 207, 126, 0.6);
+      clip-path: polygon(0 0, 100% 0, 50% 98%);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .envelope-box.opening .envelope-flap {
+      transform: rotateX(180deg);
+    }
+    .envelope-seal-trigger {
+      position: relative;
+      z-index: 10;
+      margin-top: 74px;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #f59e0b 0%, #d4a442 55%, #8a5a10 100%);
+      border: 3px solid #fff7d6;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 24px rgba(242, 207, 126, 0.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #3b1308;
+      font-weight: 900;
+      font-size: 12px;
+      line-height: 1.15;
+      animation: pulseSeal 2s ease-in-out infinite;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+    .envelope-box.opening .envelope-seal-trigger {
+      transform: scale(1.35);
+      opacity: 0;
+    }
+    @keyframes pulseSeal {
+      0%, 100% { transform: scale(1); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 20px rgba(242, 207, 126, 0.65); }
+      50% { transform: scale(1.07); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6), 0 0 34px rgba(242, 207, 126, 0.95); }
+    }
+    .letter-unfold {
+      animation: letterSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes letterSlideUp {
+      0% { opacity: 0; transform: translateY(48px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
     .invite-3d-wrap { perspective: 1100px; width: 100%; max-width: 500px; }
     .invite-card {
       background: linear-gradient(155deg, #fffdf7 0%, #f9efd8 55%, #f1dfb8 100%);
@@ -1012,63 +1105,94 @@
     </div>
   </section>
 
-  <!-- ==================== STEP 9: VIP INVITATION CARD ==================== -->
+  <!-- ==================== STEP 9: SEALED LETTER & VIP INVITATION CARD ==================== -->
   <section id="step9" class="stage">
     <div class="w-full max-w-xl flex flex-col items-center">
-      <div class="invite-3d-wrap mb-6">
-        <div id="vipInviteCard" class="invite-card">
-          <div class="invite-inner text-center">
-            <span class="absolute top-2.5 left-3.5 text-red-800/70 text-sm font-bold">♥</span>
-            <span class="absolute top-2.5 right-3.5 text-slate-900/70 text-sm font-bold">♠</span>
-            <span class="absolute bottom-2.5 left-3.5 text-slate-900/70 text-sm font-bold">♣</span>
-            <span class="absolute bottom-2.5 right-3.5 text-red-800/70 text-sm font-bold">♦</span>
+      <!-- Sealed Letter View (Shown First After Submit) -->
+      <div id="envelopeWrap" class="w-full flex flex-col items-center text-center">
+        <p class="text-amber-300/90 text-xs tracking-[0.22em] uppercase mb-1">✦ WONDERLAND ROYAL MAIL ✦</p>
+        <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold gold-text mb-2">你收到一封仙境聖誕來信！</h2>
+        <p class="text-slate-200/90 text-sm mb-6">點擊下方金色火漆印章，即可拆開你的專屬晚會邀請函 💌</p>
 
-            <p class="font-display text-[11px] tracking-[0.22em] text-amber-800 font-bold uppercase mb-1">
-              ✦ ALICE'S CHRISTMAS WONDERLAND VIP ✦
-            </p>
-            <h2 class="font-serif-tc text-2xl sm:text-3xl font-black text-red-900 mb-3">
-              《愛麗不理 聖誕有你》
-            </h2>
+        <div id="sealedEnvelope" class="envelope-box mb-6" role="button" tabindex="0" aria-label="點擊拆開聖誕邀請信">
+          <div class="envelope-body">
+            <div class="envelope-flap-gold-line"></div>
+            <div class="envelope-flap"></div>
 
-            <div class="mx-auto w-24 h-24 rounded-full bg-gradient-to-b from-slate-900 to-indigo-950 border-[3px] border-amber-500 shadow-md flex items-center justify-center overflow-hidden mb-3">
-              <div id="invDollBadge" class="w-20 h-24 mt-2"></div>
+            <div class="envelope-seal-trigger">
+              <span>ALICE</span>
+              <span class="text-[10px]">點擊拆信</span>
             </div>
 
-            <p class="font-serif-tc text-xl sm:text-2xl font-bold text-amber-950 mb-1">
-              親愛的 <span id="invName" class="text-red-800 underline decoration-amber-500/60 underline-offset-4">貴賓</span>
-            </p>
-            <p id="invIdentity" class="text-xs sm:text-sm text-stone-600 font-medium mb-4">系所 / 班級 / 學號</p>
-
-            <div class="bg-amber-50/90 border border-amber-600/35 rounded-xl p-4 text-left text-xs sm:text-sm text-stone-800 space-y-2 mb-4">
-              <div class="flex justify-between items-center border-b border-amber-600/20 pb-1.5">
-                <span class="font-bold text-red-900">🎫 專屬入場編號</span>
-                <span id="invCode" class="font-mono font-black text-amber-900 tracking-wider">ALICE-1222-0000</span>
-              </div>
-              <div><strong class="text-red-900">🗓️ 活動日期：</strong>12/22 (二) 17:30-21:30</div>
-              <div><strong class="text-red-900">📍 活動地點：</strong>高科大 建工校區 中正堂</div>
-              <div><strong class="text-red-900">💳 繳費資訊：</strong>12/5(六)--12/14(一) 各系系辦（應繳 <strong id="invFee" class="text-red-800">NT$ 150</strong>）</div>
-              <div><strong class="text-red-900">🎁 交換禮物：</strong><span id="invGift"></span></div>
-              <div><strong class="text-red-900">🍰 供餐飲食：</strong><span id="invDiet"></span></div>
-            </div>
-
-            <div class="flex items-center justify-between px-2">
-              <div class="text-left">
-                <p class="font-serif-tc text-xs font-bold text-stone-700">高科大聯合聖誕晚會籌備團隊 敬邀</p>
-                <p class="text-[11px] text-amber-800">請記得穿著 Dress Code 規定服裝出席喔！</p>
-              </div>
-              <div class="wax-seal shrink-0">ALICE<br/>12/22</div>
+            <div class="relative z-10 mt-5 text-center">
+              <p class="text-[11px] tracking-[0.2em] text-amber-200/80 uppercase mb-1">TO HONORED GUEST</p>
+              <p class="font-serif-tc text-xl sm:text-2xl font-bold text-amber-100">
+                親愛的 <span id="envRecipientName" class="text-amber-300">貴賓</span> 收
+              </p>
+              <p id="envRecipientSub" class="text-xs text-amber-200/75 mt-1">系所 / 班級 / 學號</p>
             </div>
           </div>
         </div>
+
+        <button id="openLetterBtn" type="button" class="btn-velvet text-white font-serif-tc font-bold px-8 py-3.5 rounded-full cursor-pointer text-sm sm:text-base">
+          💌 拆開信封・查看邀請函
+        </button>
       </div>
 
-      <div class="flex flex-wrap items-center justify-center gap-3 w-full">
-        <button id="downloadInviteBtn" type="button" class="btn-velvet text-white font-serif-tc font-bold px-7 py-3.5 rounded-full cursor-pointer text-sm sm:text-base">
-          📸 下載高畫質專屬邀請函 (PNG)
-        </button>
-        <button id="restartFormBtn" type="button" class="btn-ghost font-medium px-6 py-3.5 rounded-full cursor-pointer text-sm sm:text-base">
-          🔁 重新填寫下一位報名
-        </button>
+      <!-- Opened Invitation Card View -->
+      <div id="inviteRevealWrap" class="hidden w-full flex-col items-center">
+        <div class="invite-3d-wrap mb-6">
+          <div id="vipInviteCard" class="invite-card">
+            <div class="invite-inner text-center">
+              <span class="absolute top-2.5 left-3.5 text-red-800/70 text-sm font-bold">♥</span>
+              <span class="absolute top-2.5 right-3.5 text-slate-900/70 text-sm font-bold">♠</span>
+              <span class="absolute bottom-2.5 left-3.5 text-slate-900/70 text-sm font-bold">♣</span>
+              <span class="absolute bottom-2.5 right-3.5 text-red-800/70 text-sm font-bold">♦</span>
+
+              <p class="font-display text-[11px] tracking-[0.22em] text-amber-800 font-bold uppercase mb-1">
+                ✦ ALICE'S CHRISTMAS WONDERLAND VIP ✦
+              </p>
+              <h2 class="font-serif-tc text-2xl sm:text-3xl font-black text-red-900 mb-3">
+                《愛麗不理 聖誕有你》
+              </h2>
+
+              <div class="mx-auto w-24 h-24 rounded-full bg-gradient-to-b from-slate-900 to-indigo-950 border-[3px] border-amber-500 shadow-md flex items-center justify-center overflow-hidden mb-3">
+                <div id="invDollBadge" class="w-20 h-24 mt-2"></div>
+              </div>
+
+              <p class="font-serif-tc text-xl sm:text-2xl font-bold text-amber-950 mb-1">
+                親愛的 <span id="invName" class="text-red-800 underline decoration-amber-500/60 underline-offset-4">貴賓</span>
+              </p>
+              <p id="invIdentity" class="text-xs sm:text-sm text-stone-600 font-medium mb-4">系所 / 班級 / 學號</p>
+
+              <div class="bg-amber-50/90 border border-amber-600/35 rounded-xl p-4 text-left text-xs sm:text-sm text-stone-800 space-y-2 mb-4">
+                <div class="flex justify-between items-center border-b border-amber-600/20 pb-1.5">
+                  <span class="font-bold text-red-900">🎫 專屬入場編號</span>
+                  <span id="invCode" class="font-mono font-black text-amber-900 tracking-wider">ALICE-1222-0000</span>
+                </div>
+                <div><strong class="text-red-900">🗓️ 活動日期：</strong>12/22 (二) 17:30-21:30</div>
+                <div><strong class="text-red-900">📍 活動地點：</strong>高科大 建工校區 中正堂</div>
+                <div><strong class="text-red-900">💳 繳費資訊：</strong>12/5(六)--12/14(一) 各系系辦（應繳 <strong id="invFee" class="text-red-800">NT$ 150</strong>）</div>
+                <div><strong class="text-red-900">🎁 交換禮物：</strong><span id="invGift"></span></div>
+                <div><strong class="text-red-900">🍰 供餐飲食：</strong><span id="invDiet"></span></div>
+              </div>
+
+              <div class="flex items-center justify-between px-2">
+                <div class="text-left">
+                  <p class="font-serif-tc text-xs font-bold text-stone-700">高科大聯合聖誕晚會籌備團隊 敬邀</p>
+                  <p class="text-[11px] text-amber-800">請記得穿著 Dress Code 規定服裝出席喔！</p>
+                </div>
+                <div class="wax-seal shrink-0">ALICE<br/>12/22</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 w-full">
+          <button id="restartFormBtn" type="button" class="btn-ghost font-medium px-7 py-3.5 rounded-full cursor-pointer text-sm sm:text-base">
+            🔁 重新填寫下一位報名
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -1226,61 +1350,81 @@
         "3. 活動當天請配合本次服裝規定（Dress Code），盡量搭配聖誕元素共襄盛舉。",
         "4. 參加交換禮物者請務必遵守天堂／地獄禮物規範，嚴禁攜帶違禁品、垃圾或過期品。",
         "5. 場內禁止攜帶危險物品，請愛護中正堂場地設備，並配合現場工作人員引導。",
-        "6. 主辦單位保留活動內容調整與最終解釋之權利。"
+        "6. 請尊重彼此界線，過度打擾且勸導無效者請離場。",
+        "7. 主辦單位保留活動內容調整與最終解釋之權利。"
       ];
 
-      const GAS_SCRIPT_TEMPLATE = `function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var data = JSON.parse(e.postData.contents);
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow([
-      "報名時間", "專屬編號", "系所", "班級", "學號", "姓名",
-      "電話", "學校信箱", "性別", "系學會費", "應繳金額",
-      "交換禮物", "供餐", "過敏原", "服裝確認", "其他問題/備註"
-    ]);
-  }
-  sheet.appendRow([
-    data.timestamp, data.vipCode, data.dept, data.className, data.studentId, data.name,
-    "'" + data.phone, data.email, data.gender, data.feeStatus, data.feeAmount,
-    data.giftOption, data.diet, data.allergy, data.dressConfirmed, data.notes
-  ]);
-  return ContentService.createTextOutput(JSON.stringify({ status: "ok" }))
-    .setMimeType(ContentService.MimeType.JSON);
-}
+      // Google Apps Script 雙向同步範本（使用純字串陣列組合，避免巢狀反引號衝突）
+      const GAS_SCRIPT_TEMPLATE = [
+        "function doPost(e) {",
+        "  try {",
+        "    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();",
+        "    var headers = ['報名時間','專屬編號','系所','班級','學號','姓名','電話','學校信箱','性別','系學會費','應繳金額','交換禮物','供餐','過敏原','服裝確認','其他問題/備註'];",
+        "    if (sheet.getLastRow() === 0) {",
+        "      sheet.appendRow(headers);",
+        "    }",
+        "    var data = JSON.parse(e.postData.contents);",
+        "    sheet.appendRow([",
+        "      data.timestamp || '',",
+        "      data.vipCode || '',",
+        "      data.dept || '',",
+        "      data.className || '',",
+        "      data.studentId || '',",
+        "      data.name || '',",
+        "      \"'\" + (data.phone || ''),",
+        "      data.email || '',",
+        "      data.gender || '',",
+        "      data.feeStatus || '',",
+        "      data.feeAmount || 0,",
+        "      data.giftOption || '',",
+        "      data.diet || '',",
+        "      data.allergy || '',",
+        "      data.dressConfirmed || '是',",
+        "      data.notes || ''",
+        "    ]);",
+        "    return ContentService.createTextOutput(JSON.stringify({ status: 'ok' })).setMimeType(ContentService.MimeType.JSON);",
+        "  } catch (err) {",
+        "    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: err.toString() })).setMimeType(ContentService.MimeType.JSON);",
+        "  }",
+        "}",
+        "",
+        "function doGet(e) {",
+        "  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();",
+        "  var values = sheet.getDataRange().getValues();",
+        "  var list = [];",
+        "  for (var i = 1; i < values.length; i++) {",
+        "    var r = values[i];",
+        "    if (!r[1] && !r[5]) continue;",
+        "    list.push({",
+        "      timestamp: r[0] ? String(r[0]) : '',",
+        "      vipCode: r[1] ? String(r[1]) : '',",
+        "      dept: r[2] ? String(r[2]) : '',",
+        "      className: r[3] ? String(r[3]) : '',",
+        "      studentId: r[4] ? String(r[4]) : '',",
+        "      name: r[5] ? String(r[5]) : '',",
+        "      phone: r[6] ? String(r[6]).replace(/^'/, '') : '',",
+        "      email: r[7] ? String(r[7]) : '',",
+        "      gender: r[8] ? String(r[8]) : '',",
+        "      feeStatus: r[9] ? String(r[9]) : '',",
+        "      feeAmount: Number(r[10]) || 0,",
+        "      giftOption: r[11] ? String(r[11]) : '',",
+        "      diet: r[12] ? String(r[12]) : '',",
+        "      allergy: r[13] ? String(r[13]) : '',",
+        "      dressConfirmed: r[14] ? String(r[14]) : '是',",
+        "      notes: r[15] ? String(r[15]) : ''",
+        "    });",
+        "  }",
+        "  var payload = JSON.stringify({ status: 'ok', records: list });",
+        "  var cb = e && e.parameter && e.parameter.callback;",
+        "  if (cb) {",
+        "    return ContentService.createTextOutput(cb + '(' + payload + ');').setMimeType(ContentService.MimeType.JAVASCRIPT);",
+        "  }",
+        "  return ContentService.createTextOutput(payload).setMimeType(ContentService.MimeType.JSON);",
+        "}"
+      ].join("\n");
 
-function doGet(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var lastRow = sheet.getLastRow();
-  var rows = [];
-  if (lastRow >= 2) {
-    var values = sheet.getRange(2, 1, lastRow - 1, 16).getValues();
-    for (var i = values.length - 1; i >= 0; i--) {
-      var r = values[i];
-      rows.push({
-        timestamp: r[0] ? String(r[0]) : "",
-        vipCode: r[1] ? String(r[1]) : "",
-        dept: r[2] ? String(r[2]) : "",
-        className: r[3] ? String(r[3]) : "",
-        studentId: r[4] ? String(r[4]) : "",
-        name: r[5] ? String(r[5]) : "",
-        phone: r[6] ? String(r[6]).replace(/^'/, "") : "",
-        email: r[7] ? String(r[7]) : "",
-        gender: r[8] ? String(r[8]) : "",
-        feeStatus: r[9] ? String(r[9]) : "",
-        feeAmount: Number(r[10]) || 0,
-        giftOption: r[11] ? String(r[11]) : "",
-        diet: r[12] ? String(r[12]) : "",
-        allergy: r[13] ? String(r[13]) : "",
-        dressConfirmed: r[14] ? String(r[14]) : "已確認",
-        notes: r[15] ? String(r[15]) : ""
-      });
-    }
-  }
-  return ContentService.createTextOutput(JSON.stringify({ status: "ok", rows: rows }))
-    .setMimeType(ContentService.MimeType.JSON);
-}`;
-
-      const formState = {
+      const state = {
+        step: 0,
         dept: "",
         otherDept: "",
         className: "",
@@ -1295,73 +1439,67 @@ function doGet(e) {
         diet: "",
         allergy: "",
         dressConfirmed: false,
-        notes: "",
-        vipCode: ""
+        notes: ""
       };
 
+      let cloudRecordsCache = null;
+      let clearConfirmPending = false;
+
+      // ==================== SOUND ENGINE (WEB AUDIO API) ====================
       let soundEnabled = true;
       let audioCtx = null;
-      let isRunningDoll = false;
-      let clearConfirmPending = false;
-      let toastTimer = null;
-      let cloudRecordsCache = null;
 
-      function getGasUrl() {
-        const defaultUrl = (DEFAULT_GAS_URL || "").trim();
-        if (defaultUrl) return defaultUrl;
-        try {
-          return (localStorage.getItem(GAS_KEY) || "").trim();
-        } catch (e) {
-          return "";
-        }
-      }
-
-      // ==================== SOUND SYNTHESIZER (WEB AUDIO API) ====================
-      function getAudioCtx() {
+      function ensureAudio() {
         if (!soundEnabled) return null;
-        try {
-          if (!audioCtx) {
-            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-            if (AudioContextClass) audioCtx = new AudioContextClass();
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
           }
-          if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
-          return audioCtx;
-        } catch (e) {
-          return null;
         }
-      }
-
-      function playTone(freq, duration, type = "sine", vol = 0.08, delay = 0) {
-        const ctx = getAudioCtx();
-        if (!ctx) return;
-        try {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
-          gain.gain.setValueAtTime(0.001, ctx.currentTime + delay);
-          gain.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + delay + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + duration);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + delay);
-          osc.stop(ctx.currentTime + delay + duration + 0.02);
-        } catch (e) {}
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
       }
 
       function playClick() {
-        playTone(660, 0.09, "triangle", 0.06, 0);
-        playTone(990, 0.12, "sine", 0.05, 0.04);
+        try {
+          const ctx = ensureAudio();
+          if (!ctx) return;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(740, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(1120, ctx.currentTime + 0.08);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.09);
+        } catch (e) {}
       }
 
       function playMagicOpen() {
-        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
-        notes.forEach((n, i) => playTone(n, 0.35, "sine", 0.07, i * 0.08));
-      }
-
-      function playRunSound() {
-        const notes = [440, 523.25, 587.33, 659.25, 783.99, 880, 1046.5];
-        notes.forEach((n, i) => playTone(n, 0.16, "triangle", 0.06, i * 0.12));
+        try {
+          const ctx = ensureAudio();
+          if (!ctx) return;
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            const start = ctx.currentTime + idx * 0.065;
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.09, start);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.28);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + 0.28);
+          });
+        } catch (e) {}
       }
 
       document.getElementById("soundToggleBtn").addEventListener("click", () => {
@@ -1371,215 +1509,106 @@ function doGet(e) {
         if (soundEnabled) playClick();
       });
 
-      // ==================== TOAST NOTIFICATION ====================
+      // ==================== TOAST & STEP NAVIGATION ====================
+      let toastTimer = null;
       function showToast(msg) {
         const box = document.getElementById("toastBox");
         box.textContent = msg;
         box.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => box.classList.remove("show"), 3200);
+        toastTimer = setTimeout(() => {
+          box.classList.remove("show");
+        }, 3200);
       }
 
-      // ==================== DRESSED-UP SVG DOLL GENERATORS ====================
-      function getMaleDollSVG(pantsStyle = "suit") {
-        const pantsColor = pantsStyle === "jeans" ? "#2c5a8a" : "#1f2430";
-        const shoeColor = pantsStyle === "jeans" ? "#4b2e1e" : "#111827";
-        return `
-          <svg viewBox="0 0 200 230" class="w-full h-full">
-            <g class="d-leg-l">
-              <rect x="80" y="160" width="15" height="44" rx="6" fill="${pantsColor}" />
-              <ellipse cx="85" cy="206" rx="12" ry="6" fill="${shoeColor}" />
-            </g>
-            <g class="d-leg-r">
-              <rect x="105" y="160" width="15" height="44" rx="6" fill="${pantsColor}" />
-              <ellipse cx="115" cy="206" rx="12" ry="6" fill="${shoeColor}" />
-            </g>
-            <g class="d-arm-l">
-              <path d="M68 116 Q50 135 55 154" fill="none" stroke="#f8fafc" stroke-width="14" stroke-linecap="round" />
-              <circle cx="55" cy="156" r="7" fill="#fde2c4" />
-            </g>
-            <g class="d-arm-r">
-              <path d="M132 116 Q150 135 145 154" fill="none" stroke="#f8fafc" stroke-width="14" stroke-linecap="round" />
-              <circle cx="145" cy="156" r="7" fill="#fde2c4" />
-            </g>
-            <rect x="68" y="106" width="64" height="58" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
-            <polygon points="84,106 100,120 92,106" fill="#e2e8f0" />
-            <polygon points="116,106 100,120 108,106" fill="#e2e8f0" />
-            <polygon points="96,114 104,114 107,150 100,158 93,150" fill="#a61c31" />
-            <line x1="95" y1="128" x2="105" y2="124" stroke="#f2cf7e" stroke-width="1.8" />
-            <line x1="94" y1="140" x2="106" y2="136" stroke="#f2cf7e" stroke-width="1.8" />
-            <rect x="68" y="156" width="64" height="8" fill="#1e1b18" />
-            <rect x="94" y="155" width="12" height="10" rx="2" fill="#f2cf7e" />
-            <path d="M104 162 Q118 175 126 164" fill="none" stroke="#f2cf7e" stroke-width="1.8" stroke-dasharray="2 2" />
-            <circle cx="120" cy="126" r="3" fill="#dc2626" />
-            <ellipse cx="116" cy="124" rx="4" ry="2" transform="rotate(-25 116 124)" fill="#15803d" />
-            <ellipse cx="124" cy="124" rx="4" ry="2" transform="rotate(25 124 124)" fill="#15803d" />
-            <circle cx="100" cy="74" r="33" fill="#fde2c4" />
-            <path d="M67 66 Q82 42 100 47 Q120 42 133 66 Q118 55 104 62 Q92 54 78 62 Z" fill="#3b2618" />
-            <circle cx="87" cy="77" r="3.8" fill="#1e293b" />
-            <circle cx="88.3" cy="75.7" r="1.3" fill="#fff" />
-            <circle cx="113" cy="77" r="3.8" fill="#1e293b" />
-            <circle cx="114.3" cy="75.7" r="1.3" fill="#fff" />
-            <ellipse cx="77" cy="85" rx="5" ry="3" fill="#fda4af" opacity="0.75" />
-            <ellipse cx="123" cy="85" rx="5" ry="3" fill="#fda4af" opacity="0.75" />
-            <path d="M93 88 Q100 94 107 88" fill="none" stroke="#854d0e" stroke-width="2.4" stroke-linecap="round" />
-            <rect x="82" y="20" width="36" height="26" rx="4" transform="rotate(-6 100 33)" fill="#124e3b" stroke="#f2cf7e" stroke-width="1.5" />
-            <rect x="74" y="42" width="52" height="7" rx="3.5" transform="rotate(-6 100 45)" fill="#124e3b" stroke="#f2cf7e" stroke-width="1.5" />
-            <rect x="82" y="36" width="36" height="6" transform="rotate(-6 100 39)" fill="#a61c31" />
-          </svg>
-        `;
+      function triggerShake(el) {
+        if (!el) return;
+        el.classList.remove("animate-shake");
+        void el.offsetWidth;
+        el.classList.add("animate-shake");
       }
 
-      function getFemaleDollSVG(style = "black") {
-        if (style === "shirt") {
-          return `
-            <svg viewBox="0 0 200 230" class="w-full h-full">
-              <ellipse cx="100" cy="84" rx="40" ry="36" fill="#4a2b18" />
-              <g class="d-leg-l">
-                <rect x="80" y="162" width="14" height="42" rx="6" fill="#2c5a8a" />
-                <ellipse cx="85" cy="206" rx="11" ry="6" fill="#a61c31" />
-              </g>
-              <g class="d-leg-r">
-                <rect x="106" y="162" width="14" height="42" rx="6" fill="#2c5a8a" />
-                <ellipse cx="115" cy="206" rx="11" ry="6" fill="#a61c31" />
-              </g>
-              <g class="d-arm-l">
-                <path d="M70 116 Q52 135 57 154" fill="none" stroke="#fdf8ee" stroke-width="13" stroke-linecap="round" />
-                <circle cx="57" cy="156" r="6.5" fill="#fde2c4" />
-              </g>
-              <g class="d-arm-r">
-                <path d="M130 116 Q148 135 143 154" fill="none" stroke="#fdf8ee" stroke-width="13" stroke-linecap="round" />
-                <circle cx="143" cy="156" r="6.5" fill="#fde2c4" />
-              </g>
-              <rect x="70" y="106" width="60" height="58" rx="16" fill="#fdf8ee" stroke="#e2d9c5" stroke-width="1.5" />
-              <path d="M90 114 L100 122 L110 114" fill="none" stroke="#a61c31" stroke-width="3" stroke-linecap="round" />
-              <circle cx="100" cy="122" r="4" fill="#a61c31" />
-              <rect x="70" y="156" width="60" height="7" fill="#5c3317" />
-              <circle cx="100" cy="74" r="32" fill="#fde2c4" />
-              <path d="M68 68 Q84 42 100 48 Q116 42 132 68 Q118 56 100 60 Q82 56 68 68 Z" fill="#4a2b18" />
-              <circle cx="87" cy="77" r="3.8" fill="#1e293b" /><circle cx="88.3" cy="75.7" r="1.3" fill="#fff" />
-              <circle cx="113" cy="77" r="3.8" fill="#1e293b" /><circle cx="114.3" cy="75.7" r="1.3" fill="#fff" />
-              <ellipse cx="77" cy="85" rx="5.2" ry="3" fill="#fda4af" opacity="0.82" />
-              <ellipse cx="123" cy="85" rx="5.2" ry="3" fill="#fda4af" opacity="0.82" />
-              <path d="M93 88 Q100 94 107 88" fill="none" stroke="#854d0e" stroke-width="2.4" stroke-linecap="round" />
-              <path d="M84 44 Q100 32 100 46 Q100 32 116 44 Q104 54 100 48 Q96 54 84 44 Z" fill="#a61c31" stroke="#f2cf7e" stroke-width="1.2" />
-              <circle cx="100" cy="46" r="4" fill="#f2cf7e" />
-            </svg>
-          `;
-        }
-
-        const dressMain = style === "velvet" ? "#8f162a" : "#181c28";
-        const dressRibbon = style === "velvet" ? "#f2cf7e" : "#a61c31";
-        const laceColor = style === "velvet" ? "#f9e6b3" : "#e2e8f0";
-
-        return `
-          <svg viewBox="0 0 200 230" class="w-full h-full">
-            <ellipse cx="100" cy="86" rx="41" ry="36" fill="#4a2b18" />
-            <g class="d-leg-l">
-              <rect x="83" y="182" width="11" height="22" rx="5" fill="#fde2c4" />
-              <ellipse cx="86" cy="206" rx="10" ry="5.5" fill="#111827" />
-            </g>
-            <g class="d-leg-r">
-              <rect x="106" y="182" width="11" height="22" rx="5" fill="#fde2c4" />
-              <ellipse cx="114" cy="206" rx="10" ry="5.5" fill="#111827" />
-            </g>
-            <g class="d-arm-l">
-              <path d="M72 116 Q54 134 59 152" fill="none" stroke="${dressMain}" stroke-width="12" stroke-linecap="round" />
-              <circle cx="59" cy="154" r="6.5" fill="#fde2c4" />
-            </g>
-            <g class="d-arm-r">
-              <path d="M128 116 Q146 134 141 152" fill="none" stroke="${dressMain}" stroke-width="12" stroke-linecap="round" />
-              <circle cx="141" cy="154" r="6.5" fill="#fde2c4" />
-            </g>
-            <path d="M75 108 L125 108 L144 186 L56 186 Z" fill="${dressMain}" stroke="rgba(242,207,126,0.35)" stroke-width="1.5" />
-            <path d="M56 186 Q67 193 78 186 Q89 193 100 186 Q111 193 122 186 Q133 193 144 186" fill="none" stroke="${laceColor}" stroke-width="3.2" stroke-linecap="round" />
-            <rect x="70" y="132" width="60" height="8" rx="3" fill="${dressRibbon}" />
-            <circle cx="100" cy="136" r="5" fill="${dressRibbon}" stroke="#fdf8ee" stroke-width="1" />
-            <path d="M80 108 Q100 120 120 108" fill="none" stroke="${laceColor}" stroke-width="2.5" />
-            <circle cx="100" cy="74" r="32" fill="#fde2c4" />
-            <path d="M68 68 Q84 42 100 48 Q116 42 132 68 Q118 56 100 60 Q82 56 68 68 Z" fill="#4a2b18" />
-            <circle cx="87" cy="77" r="3.8" fill="#1e293b" /><circle cx="88.3" cy="75.7" r="1.3" fill="#fff" />
-            <circle cx="113" cy="77" r="3.8" fill="#1e293b" /><circle cx="114.3" cy="75.7" r="1.3" fill="#fff" />
-            <ellipse cx="77" cy="85" rx="5.2" ry="3" fill="#fda4af" opacity="0.82" />
-            <ellipse cx="123" cy="85" rx="5.2" ry="3" fill="#fda4af" opacity="0.82" />
-            <path d="M93 88 Q100 94 107 88" fill="none" stroke="#854d0e" stroke-width="2.4" stroke-linecap="round" />
-            <path d="M82 43 Q100 30 100 46 Q100 30 118 43 Q104 54 100 48 Q96 54 82 43 Z" fill="#a61c31" stroke="#f2cf7e" stroke-width="1.2" />
-            <circle cx="100" cy="46" r="4" fill="#f2cf7e" />
-          </svg>
-        `;
-      }
-
-      // ==================== NAVIGATION & PROGRESS BAR ====================
-      window.goToStep = function (stepNum) {
-        document.querySelectorAll(".stage").forEach((s) => {
-          s.classList.remove("visible", "active");
-        });
-        const target = document.getElementById(`step${stepNum}`);
-        if (!target) return;
-        target.classList.add("active");
-        void target.offsetWidth;
-        target.classList.add("visible");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-
-        const pWrap = document.getElementById("progressWrap");
-        const pSpacer = document.getElementById("progressSpacer");
+      function updateProgressUI(stepNum) {
+        const wrap = document.getElementById("progressWrap");
+        const spacer = document.getElementById("progressSpacer");
         if (stepNum >= 1 && stepNum <= 8) {
-          pWrap.classList.remove("hidden");
-          pSpacer.classList.add("hidden");
+          wrap.classList.remove("hidden");
+          spacer.classList.add("hidden");
           const pct = (stepNum / 8) * 100;
           document.getElementById("progressStepLabel").textContent = `Step ${stepNum} / 8`;
           document.getElementById("progressFill").style.width = `${pct}%`;
           document.getElementById("rabbitMarker").style.left = `${pct}%`;
         } else {
-          pWrap.classList.add("hidden");
-          pSpacer.classList.remove("hidden");
+          wrap.classList.add("hidden");
+          spacer.classList.remove("hidden");
         }
+      }
 
-        if (stepNum === 3) resetRunArena();
-      };
+      function showStageImmediate(targetStep) {
+        document.querySelectorAll(".stage").forEach((s) => {
+          s.classList.remove("active", "visible");
+        });
+        const target = document.getElementById(`step${targetStep}`);
+        if (target) {
+          target.classList.add("active");
+          requestAnimationFrame(() => {
+            target.classList.add("visible");
+          });
+        }
+        state.step = targetStep;
+        updateProgressUI(targetStep);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
 
-      // ==================== STEP 0 -> PORTAL TRANSITION -> STEP 1 ====================
-      document.getElementById("startJourneyBtn").addEventListener("click", () => {
-        playMagicOpen();
+      window.goToStep = function (targetStep, usePortal = false) {
+        playClick();
+        if (!usePortal) {
+          showStageImmediate(targetStep);
+          return;
+        }
         const overlay = document.getElementById("portalOverlay");
         const watch = document.getElementById("portalWatch");
-        overlay.classList.add("active");
         overlay.classList.remove("open");
+        overlay.classList.add("active");
         watch.classList.remove("watch-spin");
-        void overlay.offsetWidth;
+        void watch.offsetWidth;
+        watch.classList.add("watch-spin");
 
         setTimeout(() => {
           overlay.classList.add("open");
-          watch.classList.add("watch-spin");
-        }, 120);
+          showStageImmediate(targetStep);
+        }, 700);
 
         setTimeout(() => {
-          goToStep(1);
           overlay.classList.remove("active", "open");
-        }, 2050);
+        }, 1650);
+      };
+
+      // Step 0 -> Step 1
+      document.getElementById("startJourneyBtn").addEventListener("click", () => {
+        playMagicOpen();
+        goToStep(1, true);
       });
 
       // ==================== STEP 1: DEPARTMENTS ====================
       const deptGrid = document.getElementById("deptGrid");
-      const otherDeptWrap = document.getElementById("otherDeptWrap");
-      const otherDeptInput = document.getElementById("otherDeptInput");
-      const suits = ["♠", "♥", "♣", "♦"];
-
+      const suits = ["♠️", "♥️", "♣️", "♦️"];
       DEPARTMENTS.forEach((dept, idx) => {
         const card = document.createElement("div");
-        card.className = "opt-card rounded-xl p-3.5 text-center flex items-center justify-center gap-2 relative";
-        card.innerHTML = `<span class="text-amber-300/75 text-sm">${suits[idx % 4]}</span><span class="font-medium text-sm sm:text-base">${dept}</span>`;
+        card.className = "opt-card rounded-2xl p-3.5 text-center flex flex-col items-center justify-center gap-1";
+        card.innerHTML = `<span class="text-lg">${suits[idx % 4]}</span><span class="font-bold text-sm sm:text-base text-amber-100">${dept}</span>`;
         card.addEventListener("click", () => {
           playClick();
-          formState.dept = dept;
-          deptGrid.querySelectorAll(".opt-card").forEach((c) => c.classList.remove("selected"));
+          document.querySelectorAll("#deptGrid .opt-card").forEach((c) => c.classList.remove("selected"));
           card.classList.add("selected");
+          state.dept = dept;
           document.getElementById("errStep1").textContent = "";
+          const otherWrap = document.getElementById("otherDeptWrap");
           if (dept === "其他") {
-            otherDeptWrap.classList.remove("hidden");
-            otherDeptInput.focus();
+            otherWrap.classList.remove("hidden");
+            document.getElementById("otherDeptInput").focus();
           } else {
-            otherDeptWrap.classList.add("hidden");
+            otherWrap.classList.add("hidden");
           }
         });
         deptGrid.appendChild(card);
@@ -1587,191 +1616,357 @@ function doGet(e) {
 
       document.getElementById("nextStep1Btn").addEventListener("click", () => {
         const err = document.getElementById("errStep1");
-        if (!formState.dept) {
-          err.textContent = "✨ 請先選擇你的所屬系所喔！";
+        if (!state.dept) {
+          err.textContent = "✨ 請先選擇您的所屬系所！";
+          triggerShake(deptGrid);
           return;
         }
-        if (formState.dept === "其他") {
-          const val = otherDeptInput.value.trim();
-          if (!val) {
-            err.textContent = "✨ 選擇「其他」時，請輸入您的系所名稱！";
-            otherDeptInput.focus();
+        if (state.dept === "其他") {
+          const custom = document.getElementById("otherDeptInput").value.trim();
+          if (!custom) {
+            err.textContent = "✨ 請填寫您的系所名稱！";
+            triggerShake(document.getElementById("otherDeptWrap"));
             return;
           }
-          formState.otherDept = val;
+          state.otherDept = custom;
+        } else {
+          state.otherDept = "";
         }
         err.textContent = "";
-        playClick();
         goToStep(2);
       });
 
       // ==================== STEP 2: BASIC INFO ====================
       document.getElementById("nextStep2Btn").addEventListener("click", () => {
-        const cls = document.getElementById("inputClass").value.trim();
-        const sid = document.getElementById("inputStudentId").value.trim().toUpperCase();
+        const err = document.getElementById("errStep2");
+        const className = document.getElementById("inputClass").value.trim();
+        const studentId = document.getElementById("inputStudentId").value.trim().toUpperCase();
         const name = document.getElementById("inputName").value.trim();
         const phone = document.getElementById("inputPhone").value.trim();
         const email = document.getElementById("inputEmail").value.trim();
-        const err = document.getElementById("errStep2");
 
-        if (!cls || !sid || !name || !phone || !email) {
-          err.textContent = "✨ 請完整填寫班級、學號、姓名、電話與學校電子信箱！";
+        if (!className) {
+          err.textContent = "✨ 請填寫班級！";
+          triggerShake(document.getElementById("inputClass"));
+          return;
+        }
+        if (!studentId) {
+          err.textContent = "✨ 請填寫學號！";
+          triggerShake(document.getElementById("inputStudentId"));
+          return;
+        }
+        if (!name) {
+          err.textContent = "✨ 請填寫真實姓名！";
+          triggerShake(document.getElementById("inputName"));
           return;
         }
         if (!/^09\d{8}$/.test(phone.replace(/[-\s]/g, ""))) {
-          err.textContent = "✨ 請輸入正確的台灣手機號碼格式（例如：0912345678）";
+          err.textContent = "✨ 請輸入正確的 10 碼手機號碼（例如：0912345678）！";
+          triggerShake(document.getElementById("inputPhone"));
           return;
         }
-        if (!/^[a-zA-Z0-9._%+-]+@nkust\.edu\.tw$/i.test(email)) {
+        if (!/^[^\s@]+@nkust\.edu\.tw$/i.test(email)) {
           err.textContent = "✨ 電子信箱結尾必須為 @nkust.edu.tw（例如：c112xxxxxx@nkust.edu.tw）";
+          triggerShake(document.getElementById("inputEmail"));
           return;
         }
 
-        formState.className = cls;
-        formState.studentId = sid;
-        formState.name = name;
-        formState.phone = phone;
-        formState.email = email.toLowerCase();
+        state.className = className;
+        state.studentId = studentId;
+        state.name = name;
+        state.phone = phone.replace(/[-\s]/g, "");
+        state.email = email.toLowerCase();
         err.textContent = "";
-        playClick();
         goToStep(3);
       });
 
-      // ==================== STEP 3: GENDER DOLL RUN FORWARD ====================
+      // ==================== DRESSED-UP SVG DOLL GENERATORS ====================
+      function getMaleDollSVG(pantsStyle = "suit") {
+        const isJeans = pantsStyle === "jeans";
+        const pantsColor = isJeans ? "#2563eb" : "#64748b";
+        const pantsStroke = isJeans ? "#93c5fd" : "#cbd5e1";
+        const creaseColor = isJeans ? "#1d4ed8" : "#e2e8f0";
+        const shoeColor = isJeans ? "#5c3317" : "#111827";
+        return `
+          <svg viewBox="0 0 200 230" class="w-full h-full">
+            <g class="d-leg-l">
+              <rect x="80" y="160" width="15" height="44" rx="6" fill="${pantsColor}" stroke="${pantsStroke}" stroke-width="1.2" />
+              <line x1="87.5" y1="164" x2="87.5" y2="200" stroke="${creaseColor}" stroke-width="1.4" stroke-dasharray="${isJeans ? "3 2" : "none"}" />
+              <ellipse cx="85" cy="206" rx="12" ry="6" fill="${shoeColor}" />
+            </g>
+            <g class="d-leg-r">
+              <rect x="105" y="160" width="15" height="44" rx="6" fill="${pantsColor}" stroke="${pantsStroke}" stroke-width="1.2" />
+              <line x1="112.5" y1="164" x2="112.5" y2="200" stroke="${creaseColor}" stroke-width="1.4" stroke-dasharray="${isJeans ? "3 2" : "none"}" />
+              <ellipse cx="115" cy="206" rx="12" ry="6" fill="${shoeColor}" />
+            </g>
+            <g class="d-arm-l">
+              <path d="M74 114 L56 150" stroke="#ffffff" stroke-width="12" stroke-linecap="round" />
+              <circle cx="55" cy="153" r="6" fill="#fde6d2" />
+            </g>
+            <g class="d-arm-r">
+              <path d="M126 114 L144 150" stroke="#ffffff" stroke-width="12" stroke-linecap="round" />
+              <circle cx="145" cy="153" r="6" fill="#fde6d2" />
+            </g>
+            <!-- White Dress Shirt -->
+            <rect x="74" y="106" width="52" height="58" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+            <!-- Belt -->
+            <rect x="75" y="157" width="50" height="6" rx="2" fill="#1e293b" />
+            <rect x="96" y="156" width="8" height="8" rx="1.5" fill="#f2cf7e" />
+            <!-- Collar & Festive Red Tie -->
+            <polygon points="88,106 100,118 100,106" fill="#e2e8f0" />
+            <polygon points="112,106 100,118 100,106" fill="#e2e8f0" />
+            <polygon points="96,113 104,113 106,144 100,152 94,144" fill="#c8233d" />
+            <circle cx="100" cy="113" r="4.5" fill="#991b1b" />
+            <!-- Holly Pin -->
+            <circle cx="114" cy="126" r="2.5" fill="#dc2626" />
+            <circle cx="118" cy="128" r="2.5" fill="#dc2626" />
+            <!-- Head & Hair -->
+            <circle cx="100" cy="74" r="30" fill="#fde6d2" />
+            <path d="M70 70 Q72 40 100 38 Q128 40 130 70 Q120 55 100 57 Q80 55 70 70 Z" fill="#291d18" />
+            <!-- Eyes & Blush -->
+            <circle cx="89" cy="76" r="3.2" fill="#1e293b" />
+            <circle cx="111" cy="76" r="3.2" fill="#1e293b" />
+            <ellipse cx="83" cy="83" rx="4.5" ry="2.5" fill="#fda4af" opacity="0.7" />
+            <ellipse cx="117" cy="83" rx="4.5" ry="2.5" fill="#fda4af" opacity="0.7" />
+            <path d="M94 86 Q100 92 106 86" fill="none" stroke="#9f1239" stroke-width="2.2" stroke-linecap="round" />
+            <!-- Santa Hat -->
+            <path d="M76 50 L102 18 L124 50 Z" fill="#c8233d" />
+            <rect x="73" y="46" width="54" height="9" rx="4.5" fill="#ffffff" />
+            <circle cx="102" cy="16" r="6" fill="#ffffff" />
+          </svg>
+        `;
+      }
+
+      function getFemaleDollSVG(outfitStyle = "black") {
+        if (outfitStyle === "shirt") {
+          return `
+            <svg viewBox="0 0 200 230" class="w-full h-full">
+              <path d="M68 68 Q62 118 72 135 L128 135 Q138 118 132 68 Z" fill="#3b2316" />
+              <g class="d-leg-l">
+                <rect x="81" y="160" width="14" height="44" rx="6" fill="#2563eb" stroke="#93c5fd" stroke-width="1.2" />
+                <ellipse cx="86" cy="206" rx="11" ry="5.5" fill="#991b1b" />
+              </g>
+              <g class="d-leg-r">
+                <rect x="105" y="160" width="14" height="44" rx="6" fill="#2563eb" stroke="#93c5fd" stroke-width="1.2" />
+                <ellipse cx="114" cy="206" rx="11" ry="5.5" fill="#991b1b" />
+              </g>
+              <g class="d-arm-l">
+                <path d="M75 114 L57 148" stroke="#ffffff" stroke-width="11" stroke-linecap="round" />
+                <circle cx="56" cy="151" r="5.5" fill="#fde6d2" />
+              </g>
+              <g class="d-arm-r">
+                <path d="M125 114 L143 148" stroke="#ffffff" stroke-width="11" stroke-linecap="round" />
+                <circle cx="144" cy="151" r="5.5" fill="#fde6d2" />
+              </g>
+              <rect x="75" y="106" width="50" height="56" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+              <path d="M92 112 L100 118 L108 112 L104 123 L100 119 L96 123 Z" fill="#c8233d" />
+              <circle cx="100" cy="74" r="29" fill="#fde6d2" />
+              <path d="M70 72 Q74 42 100 40 Q126 42 130 72 Q115 56 100 62 Q85 56 70 72 Z" fill="#3b2316" />
+              <circle cx="89" cy="77" r="3.2" fill="#1e293b" />
+              <circle cx="111" cy="77" r="3.2" fill="#1e293b" />
+              <ellipse cx="82" cy="84" rx="4.5" ry="2.5" fill="#fda4af" opacity="0.75" />
+              <ellipse cx="118" cy="84" rx="4.5" ry="2.5" fill="#fda4af" opacity="0.75" />
+              <path d="M95 87 Q100 92 105 87" fill="none" stroke="#be123c" stroke-width="2.2" stroke-linecap="round" />
+              <!-- Reindeer Antlers & Red Bow -->
+              <path d="M84 46 L78 26 M78 34 L72 30 M78 31 L84 27" stroke="#92400e" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M116 46 L122 26 M122 34 L128 30 M122 31 L116 27" stroke="#92400e" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="100" cy="44" r="5" fill="#c8233d" />
+            </svg>
+          `;
+        }
+
+        const isVelvet = outfitStyle === "velvet";
+        const dressFill = isVelvet ? "#881337" : "#18181b";
+        const dressTrim = isVelvet ? "#f2cf7e" : "#ffffff";
+        return `
+          <svg viewBox="0 0 200 230" class="w-full h-full">
+            <path d="M68 68 Q60 122 72 142 L128 142 Q140 122 132 68 Z" fill="#3b2316" />
+            <g class="d-leg-l">
+              <rect x="84" y="176" width="11" height="28" rx="5" fill="#fde6d2" />
+              <ellipse cx="87" cy="206" rx="11" ry="5" fill="#18181b" />
+            </g>
+            <g class="d-leg-r">
+              <rect x="105" y="176" width="11" height="28" rx="5" fill="#fde6d2" />
+              <ellipse cx="113" cy="206" rx="11" ry="5" fill="#18181b" />
+            </g>
+            <g class="d-arm-l">
+              <path d="M77 112 L59 146" stroke="#fde6d2" stroke-width="9" stroke-linecap="round" />
+            </g>
+            <g class="d-arm-r">
+              <path d="M123 112 L141 146" stroke="#fde6d2" stroke-width="9" stroke-linecap="round" />
+            </g>
+            <!-- Knee-length Dress -->
+            <path d="M78 106 L122 106 L136 182 L64 182 Z" fill="${dressFill}" stroke="${dressTrim}" stroke-width="1.5" />
+            <path d="M65 178 Q100 186 135 178" fill="none" stroke="${dressTrim}" stroke-width="2.2" />
+            <!-- Waist Ribbon -->
+            <rect x="76" y="132" width="48" height="6" rx="2" fill="#c8233d" />
+            <circle cx="100" cy="135" r="4.5" fill="#f2cf7e" />
+            <!-- Collar -->
+            <path d="M84 106 Q100 116 116 106" fill="none" stroke="${dressTrim}" stroke-width="3" />
+            <!-- Head & Hair -->
+            <circle cx="100" cy="74" r="29" fill="#fde6d2" />
+            <path d="M70 72 Q74 42 100 40 Q126 42 130 72 Q115 56 100 62 Q85 56 70 72 Z" fill="#3b2316" />
+            <circle cx="89" cy="77" r="3.2" fill="#1e293b" />
+            <circle cx="111" cy="77" r="3.2" fill="#1e293b" />
+            <ellipse cx="82" cy="84" rx="4.5" ry="2.5" fill="#fda4af" opacity="0.75" />
+            <ellipse cx="118" cy="84" rx="4.5" ry="2.5" fill="#fda4af" opacity="0.75" />
+            <path d="M95 87 Q100 92 105 87" fill="none" stroke="#be123c" stroke-width="2.2" stroke-linecap="round" />
+            <!-- Mini Santa Fascinator Hat -->
+            <path d="M92 44 L112 22 L122 48 Z" fill="#c8233d" />
+            <rect x="90" y="42" width="34" height="7" rx="3.5" transform="rotate(8 107 45)" fill="#ffffff" />
+            <circle cx="112" cy="20" r="5" fill="#ffffff" />
+          </svg>
+        `;
+      }
+
+      // Render Step 3 & Step 7 Dolls
       document.getElementById("maleRunSvgWrap").innerHTML = getMaleDollSVG("suit");
       document.getElementById("femaleRunSvgWrap").innerHTML = getFemaleDollSVG("black");
+      document.getElementById("maleMirrorDoll").innerHTML = getMaleDollSVG("suit");
+      document.getElementById("femaleMirrorDoll").innerHTML = getFemaleDollSVG("black");
 
-      const maleChoiceCard = document.getElementById("maleChoiceCard");
-      const femaleChoiceCard = document.getElementById("femaleChoiceCard");
-      const runArena = document.getElementById("runArena");
-      const goldenFlash = document.getElementById("goldenFlash");
+      // ==================== STEP 3: GENDER RUN INTERACTION ====================
+      let isDollRunning = false;
 
-      function resetRunArena() {
-        isRunningDoll = false;
-        maleChoiceCard.classList.remove("fade-out", "running-forward");
-        femaleChoiceCard.classList.remove("fade-out", "running-forward");
-        maleChoiceCard.style.removeProperty("--run-x");
-        femaleChoiceCard.style.removeProperty("--run-x");
+      function spawnMagicPuffs(container, originEl) {
+        const rect = originEl.getBoundingClientRect();
+        const arenaRect = container.getBoundingClientRect();
+        const cx = rect.left - arenaRect.left + rect.width / 2;
+        const cy = rect.top - arenaRect.top + rect.height / 2;
+        const symbols = ["✨", "❄️", "🌟", "🎄", "💫"];
+        for (let i = 0; i < 12; i++) {
+          const puff = document.createElement("span");
+          puff.className = "magic-puff";
+          puff.textContent = symbols[i % symbols.length];
+          const angle = (Math.PI * 2 * i) / 12;
+          const dist = 45 + Math.random() * 55;
+          puff.style.left = `${cx}px`;
+          puff.style.top = `${cy}px`;
+          puff.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+          puff.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+          container.appendChild(puff);
+          setTimeout(() => puff.remove(), 750);
+        }
       }
 
-      function spawnMagicPuffs(cardEl) {
-        const aRect = runArena.getBoundingClientRect();
-        const cRect = cardEl.getBoundingClientRect();
-        const startX = cRect.left - aRect.left + cRect.width / 2;
-        const startY = cRect.top - aRect.top + cRect.height * 0.72;
-        const symbols = ["❄️", "✨", "♥", "♠", "⭐"];
-        let n = 0;
-        const iv = setInterval(() => {
-          n++;
-          if (n > 10) { clearInterval(iv); return; }
-          const p = document.createElement("div");
-          p.className = "magic-puff";
-          p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-          p.style.left = `${startX + (Math.random() - 0.5) * 40}px`;
-          p.style.top = `${startY - n * 9}px`;
-          p.style.setProperty("--dx", `${(Math.random() - 0.5) * 70}px`);
-          p.style.setProperty("--dy", `${(Math.random() - 0.5) * 30 - 15}px`);
-          runArena.appendChild(p);
-          setTimeout(() => p.remove(), 750);
-        }, 115);
-      }
+      function selectGenderAndRun(gender) {
+        if (isDollRunning) return;
+        isDollRunning = true;
+        state.gender = gender;
+        playMagicOpen();
 
-      function triggerGenderRun(gender) {
-        if (isRunningDoll) return;
-        isRunningDoll = true;
-        formState.gender = gender;
-        playRunSound();
+        const arena = document.getElementById("runArena");
+        const maleCard = document.getElementById("maleChoiceCard");
+        const femaleCard = document.getElementById("femaleChoiceCard");
+        const chosen = gender === "男" ? maleCard : femaleCard;
+        const other = gender === "男" ? femaleCard : maleCard;
 
-        const chosen = gender === "男" ? maleChoiceCard : femaleChoiceCard;
-        const other = gender === "男" ? femaleChoiceCard : maleChoiceCard;
-
-        const aRect = runArena.getBoundingClientRect();
-        const cRect = chosen.getBoundingClientRect();
-        const dx = (aRect.left + aRect.width / 2) - (cRect.left + cRect.width / 2);
-        chosen.style.setProperty("--run-x", `${dx}px`);
+        // Calculate horizontal offset toward the center glowing arch
+        const arenaRect = arena.getBoundingClientRect();
+        const chosenRect = chosen.getBoundingClientRect();
+        const centerOffset = arenaRect.left + arenaRect.width / 2 - (chosenRect.left + chosenRect.width / 2);
+        chosen.style.setProperty("--run-x", `${centerOffset}px`);
 
         other.classList.add("fade-out");
         chosen.classList.add("running-forward");
-        spawnMagicPuffs(chosen);
+        spawnMagicPuffs(arena, chosen);
 
-        setTimeout(() => goldenFlash.classList.add("on"), 1150);
+        const flash = document.getElementById("goldenFlash");
         setTimeout(() => {
-          goToStep(4);
-          goldenFlash.classList.remove("on");
-        }, 1600);
+          flash.classList.add("on");
+        }, 1250);
+
+        setTimeout(() => {
+          showStageImmediate(4);
+          flash.classList.remove("on");
+          chosen.classList.remove("running-forward");
+          other.classList.remove("fade-out");
+          isDollRunning = false;
+        }, 1680);
       }
 
-      maleChoiceCard.addEventListener("click", () => triggerGenderRun("男"));
-      femaleChoiceCard.addEventListener("click", () => triggerGenderRun("女"));
+      document.getElementById("maleChoiceCard").addEventListener("click", () => selectGenderAndRun("男"));
+      document.getElementById("femaleChoiceCard").addEventListener("click", () => selectGenderAndRun("女"));
+      document.getElementById("maleChoiceCard").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") selectGenderAndRun("男");
+      });
+      document.getElementById("femaleChoiceCard").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") selectGenderAndRun("女");
+      });
 
       // ==================== STEP 4: DEPARTMENT FEE ====================
       window.selectFee = function (status, amount) {
         playClick();
-        formState.feeStatus = status;
-        formState.feeAmount = amount;
+        state.feeStatus = status;
+        state.feeAmount = amount;
         document.getElementById("feeYesCard").classList.toggle("selected", amount === 150);
         document.getElementById("feeNoCard").classList.toggle("selected", amount === 250);
-        document.getElementById("feeDynamicAmount").textContent = `（應繳 NT$ ${amount}）`;
-        document.getElementById("step7FeeSummary").textContent = `${status} — 應繳金額 NT$ ${amount}`;
+        document.getElementById("feeDynamicAmount").textContent = `（您本次應繳金額：NT$ ${amount} 元）`;
+        document.getElementById("step7FeeSummary").textContent = `${status} — 應繳金額 NT$ ${amount} 元`;
         document.getElementById("errStep4").textContent = "";
       };
 
       document.getElementById("nextStep4Btn").addEventListener("click", () => {
-        if (!formState.feeStatus) {
-          document.getElementById("errStep4").textContent = "✨ 請選擇您是否有繳交系學會費！";
+        const err = document.getElementById("errStep4");
+        if (!state.feeStatus || !state.feeAmount) {
+          err.textContent = "✨ 請先選擇您是否有繳交系學會費！";
+          triggerShake(document.getElementById("feeYesCard").parentElement);
           return;
         }
-        playClick();
+        err.textContent = "";
         goToStep(5);
       });
 
       // ==================== STEP 5: GIFT EXCHANGE ====================
-      const giftCards = document.querySelectorAll("#giftOptions .opt-card");
-      giftCards.forEach((card) => {
+      document.querySelectorAll("#giftOptions .opt-card").forEach((card) => {
         card.addEventListener("click", () => {
           playClick();
-          formState.giftOption = card.getAttribute("data-gift");
-          giftCards.forEach((c) => c.classList.remove("selected"));
+          document.querySelectorAll("#giftOptions .opt-card").forEach((c) => c.classList.remove("selected"));
           card.classList.add("selected");
+          state.giftOption = card.getAttribute("data-gift");
           document.getElementById("errStep5").textContent = "";
         });
       });
 
       document.getElementById("nextStep5Btn").addEventListener("click", () => {
-        if (!formState.giftOption) {
-          document.getElementById("errStep5").textContent = "✨ 請選擇交換禮物參加項目！";
+        const err = document.getElementById("errStep5");
+        if (!state.giftOption) {
+          err.textContent = "✨ 請選擇是否參加聖誕交換禮物！";
+          triggerShake(document.getElementById("giftOptions"));
           return;
         }
-        playClick();
+        err.textContent = "";
         goToStep(6);
       });
 
-      // ==================== STEP 6: DIET & ALLERGY ====================
+      // ==================== STEP 6: DIET & ALLERGIES ====================
       window.selectDiet = function (diet) {
         playClick();
-        formState.diet = diet;
+        state.diet = diet;
         document.getElementById("dietMeatCard").classList.toggle("selected", diet === "葷");
         document.getElementById("dietVegCard").classList.toggle("selected", diet === "素");
         document.getElementById("errStep6").textContent = "";
       };
 
       document.getElementById("nextStep6Btn").addEventListener("click", () => {
-        if (!formState.diet) {
-          document.getElementById("errStep6").textContent = "✨ 請選擇您的供餐飲食（葷／素）！";
+        const err = document.getElementById("errStep6");
+        if (!state.diet) {
+          err.textContent = "✨ 請選擇供餐飲食（葷或素）！";
+          triggerShake(document.getElementById("dietMeatCard").parentElement);
           return;
         }
-        formState.allergy = document.getElementById("inputAllergy").value.trim() || "無";
-        playClick();
+        state.allergy = document.getElementById("inputAllergy").value.trim() || "無";
+        err.textContent = "";
         goToStep(7);
       });
 
-      // ==================== STEP 7: MAGIC MIRROR DRESS CODE ====================
-      window.setMaleMirrorOutfit = function (type) {
+      // ==================== STEP 7: MAGIC MIRROR OUTFITS ====================
+      window.setMaleMirrorOutfit = function (style) {
         playClick();
-        document.getElementById("maleMirrorDoll").innerHTML = getMaleDollSVG(type);
+        document.getElementById("maleMirrorDoll").innerHTML = getMaleDollSVG(style);
         const btnSuit = document.getElementById("maleBtnSuit");
         const btnJeans = document.getElementById("maleBtnJeans");
-        if (type === "suit") {
+        if (style === "suit") {
           btnSuit.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-400 text-slate-950 cursor-pointer transition";
           btnJeans.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-amber-200 border border-amber-400/40 cursor-pointer transition";
         } else {
@@ -1780,189 +1975,242 @@ function doGet(e) {
         }
       };
 
-      window.setFemaleMirrorOutfit = function (type) {
+      window.setFemaleMirrorOutfit = function (style) {
         playClick();
-        document.getElementById("femaleMirrorDoll").innerHTML = getFemaleDollSVG(type);
-        const map = { black: "femBtnBlack", velvet: "femBtnVelvet", shirt: "femBtnShirt" };
-        Object.entries(map).forEach(([k, id]) => {
-          const el = document.getElementById(id);
-          if (k === type) {
-            el.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-amber-400 text-slate-950 cursor-pointer transition";
-          } else {
-            el.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-amber-200 border border-amber-400/40 cursor-pointer transition";
-          }
+        document.getElementById("femaleMirrorDoll").innerHTML = getFemaleDollSVG(style);
+        const map = {
+          black: document.getElementById("femBtnBlack"),
+          velvet: document.getElementById("femBtnVelvet"),
+          shirt: document.getElementById("femBtnShirt")
+        };
+        Object.keys(map).forEach((k) => {
+          map[k].className = k === style
+            ? "px-3 py-1.5 rounded-full text-xs font-bold bg-amber-400 text-slate-950 cursor-pointer transition"
+            : "px-3 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-amber-200 border border-amber-400/40 cursor-pointer transition";
         });
       };
 
-      document.getElementById("maleMirrorDoll").innerHTML = getMaleDollSVG("suit");
-      document.getElementById("femaleMirrorDoll").innerHTML = getFemaleDollSVG("black");
-
       document.getElementById("nextStep7Btn").addEventListener("click", () => {
+        const err = document.getElementById("errStep7");
         const checked = document.getElementById("dressCodeCheck").checked;
         if (!checked) {
-          document.getElementById("errStep7").textContent = "✨ 請勾選確認已了解服裝規定與繳費資訊！";
+          err.textContent = "✨ 請勾選「我已了解服裝規定與繳費資訊」後再繼續！";
+          triggerShake(document.getElementById("dressCodeCheck").parentElement);
           return;
         }
-        formState.dressConfirmed = true;
-        document.getElementById("errStep7").textContent = "";
-        playClick();
+        state.dressConfirmed = true;
+        err.textContent = "";
         goToStep(8);
       });
 
-      // ==================== STEP 8: RULES, CLOUD SYNC & SUBMIT ====================
-      const rulesList = document.getElementById("rulesList");
-      RULES.forEach((txt, i) => {
+      // ==================== STEP 8: RULES & FINAL SUBMIT ====================
+      const rulesListEl = document.getElementById("rulesList");
+      RULES.forEach((ruleText, idx) => {
         const label = document.createElement("label");
-        label.className = "flex items-start gap-3 p-3 rounded-xl bg-slate-900/65 border border-amber-400/20 hover:border-amber-400/50 cursor-pointer transition";
-        label.innerHTML = `<input type="checkbox" class="rule-chk mt-0.5 w-4 h-4 accent-amber-400 shrink-0 cursor-pointer" data-idx="${i}" /><span>${txt}</span>`;
-        rulesList.appendChild(label);
+        label.className = "flex items-start gap-3 p-3.5 rounded-xl bg-slate-900/75 border border-amber-400/25 hover:border-amber-300/60 cursor-pointer transition";
+        label.innerHTML = `
+          <input type="checkbox" class="rule-check mt-0.5 w-4 h-4 accent-amber-400 rounded shrink-0 cursor-pointer" data-idx="${idx}" />
+          <span class="leading-relaxed">${ruleText}</span>
+        `;
+        rulesListEl.appendChild(label);
       });
 
       document.getElementById("agreeAllBtn").addEventListener("click", () => {
         playClick();
-        document.querySelectorAll(".rule-chk").forEach((c) => (c.checked = true));
+        document.querySelectorAll(".rule-check").forEach((cb) => {
+          cb.checked = true;
+        });
         document.getElementById("errStep8").textContent = "";
       });
 
-      function generateVipCode() {
-        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-        let r = "";
-        for (let i = 0; i < 4; i++) r += chars[Math.floor(Math.random() * chars.length)];
-        return `ALICE-1222-${r}`;
+      function getGasUrl() {
+        try {
+          const saved = localStorage.getItem(GAS_KEY);
+          if (saved && saved.trim()) return saved.trim();
+        } catch (e) {}
+        return DEFAULT_GAS_URL.trim();
       }
 
       function getLocalRegistrations() {
         try {
-          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
         } catch (e) {
           return [];
         }
       }
 
-      function getActiveRegistrations() {
-        if (Array.isArray(cloudRecordsCache)) return cloudRecordsCache;
-        return getLocalRegistrations();
-      }
-
       function saveLocalRegistration(record) {
-        const list = getLocalRegistrations();
-        list.unshift(record);
         try {
+          const list = getLocalRegistrations();
+          list.unshift(record);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
         } catch (e) {}
-        if (Array.isArray(cloudRecordsCache)) {
-          cloudRecordsCache.unshift(record);
-        }
-        updateAdminBadge();
       }
 
-      async function syncToGoogleSheets(record) {
+      function getActiveRegistrations() {
+        const localList = getLocalRegistrations();
+        if (!cloudRecordsCache || !Array.isArray(cloudRecordsCache)) {
+          return localList;
+        }
+        const seen = new Set();
+        const merged = [];
+        [...cloudRecordsCache, ...localList].forEach((item) => {
+          const key = item.vipCode || `${item.studentId}-${item.timestamp}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            merged.push(item);
+          }
+        });
+        return merged;
+      }
+
+      function syncToGoogleSheet(record) {
         const gasUrl = getGasUrl();
-        if (!gasUrl) return false;
+        if (!gasUrl) return;
         try {
-          await fetch(gasUrl, {
+          fetch(gasUrl, {
             method: "POST",
             mode: "no-cors",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify(record)
-          });
-          return true;
-        } catch (err) {
-          console.warn("Google Sheets 同步失敗:", err);
-          return false;
-        }
+          }).catch(() => {});
+        } catch (e) {}
       }
 
-      async function fetchCloudRegistrations(silent = false) {
+      function fetchCloudRegistrations(silent = false) {
         const gasUrl = getGasUrl();
         const badge = document.getElementById("cloudSyncBadge");
         if (!gasUrl) {
           if (badge) {
-            badge.textContent = "⚠️ 尚未設定雲端網址（目前僅顯示本機紀錄）";
-            badge.className = "ml-2 px-2 py-0.5 rounded-full text-[11px] bg-amber-900/60 text-amber-200";
+            badge.textContent = "⚠️ 尚未設定雲端網址（僅顯示本機資料）";
+            badge.className = "ml-2 px-2 py-0.5 rounded-full text-[11px] bg-amber-950 text-amber-300";
           }
-          renderAdminTable();
           return;
         }
-
         if (badge) {
-          badge.textContent = "⏳ 正在從 Google 試算表同步名單…";
+          badge.textContent = "⏳ 正在同步雲端試算表…";
           badge.className = "ml-2 px-2 py-0.5 rounded-full text-[11px] bg-slate-800 text-amber-200";
         }
 
-        try {
-          const res = await fetch(gasUrl);
-          const data = await res.json();
-          if (data && data.status === "ok" && Array.isArray(data.rows)) {
-            cloudRecordsCache = data.rows;
-            if (badge) {
-              badge.textContent = `✅ 已同步雲端試算表（共 ${data.rows.length} 筆）`;
-              badge.className = "ml-2 px-2 py-0.5 rounded-full text-[11px] bg-emerald-900/80 text-emerald-200";
-            }
+        const cbName = "aliceGasCb_" + Date.now();
+        const script = document.createElement("script");
+        let finished = false;
+
+        window[cbName] = function (res) {
+          finished = true;
+          delete window[cbName];
+          script.remove();
+          if (res && Array.isArray(res.records)) {
+            cloudRecordsCache = res.records.slice().reverse();
             renderAdminTable();
-            if (!silent) showToast(`✅ 已從 Google 試算表同步 ${data.rows.length} 筆報名資料！`);
-            return;
+            if (badge) {
+              badge.textContent = "✅ 已與 Google 試算表即時同步";
+              badge.className = "ml-2 px-2 py-0.5 rounded-full text-[11px] bg-emerald-950 text-emerald-300";
+            }
+            if (!silent) showToast(`✅ 已同步雲端試算表，共 ${getActiveRegistrations().length} 筆名單！`);
           }
-        } catch (e) {
-          console.warn("讀取雲端試算表失敗（可能尚未更新 doGet 版本）:", e);
-        }
-
-        if (badge) {
-          badge.textContent = "📤 已串接寫入試算表（請直接開啟 Google 試算表查看或更新 doGet）";
-          badge.className = "ml-2 px-2 py-0.5 rounded-full text-[11px] bg-sky-900/80 text-sky-200";
-        }
-        renderAdminTable();
-      }
-
-      document.getElementById("finalSubmitBtn").addEventListener("click", async () => {
-        const allChecked = Array.from(document.querySelectorAll(".rule-chk")).every((c) => c.checked);
-        if (!allChecked) {
-          document.getElementById("errStep8").textContent = "✨ 請勾選同意所有活動規定（可點擊右上方「一鍵全部同意」）！";
-          return;
-        }
-        document.getElementById("errStep8").textContent = "";
-        formState.notes = document.getElementById("inputNotes").value.trim() || "無";
-        formState.vipCode = generateVipCode();
-
-        const finalDept = formState.dept === "其他" ? `其他(${formState.otherDept})` : formState.dept;
-        const record = {
-          timestamp: new Date().toLocaleString("zh-TW", { hour12: false }),
-          vipCode: formState.vipCode,
-          dept: finalDept,
-          className: formState.className,
-          studentId: formState.studentId,
-          name: formState.name,
-          phone: formState.phone,
-          email: formState.email,
-          gender: formState.gender,
-          feeStatus: formState.feeStatus,
-          feeAmount: formState.feeAmount,
-          giftOption: formState.giftOption,
-          diet: formState.diet,
-          allergy: formState.allergy,
-          dressConfirmed: "已確認",
-          notes: formState.notes
         };
 
-        const btn = document.getElementById("finalSubmitBtn");
-        btn.disabled = true;
-        btn.textContent = "✨ 正在傳送報名資料並生成邀請函…";
+        script.onerror = function () {
+          if (finished) return;
+          finished = true;
+          delete window[cbName];
+          script.remove();
+          if (badge) {
+            badge.textContent = "☁️ 雲端寫入已啟用（點重新同步可更新）";
+            badge.className = "ml-2 px-2 py-0.5 rounded-full text-[11px] bg-slate-800 text-slate-300";
+          }
+        };
+
+        const sep = gasUrl.includes("?") ? "&" : "?";
+        script.src = `${gasUrl}${sep}callback=${cbName}&t=${Date.now()}`;
+        document.body.appendChild(script);
+      }
+
+      document.getElementById("finalSubmitBtn").addEventListener("click", () => {
+        const err = document.getElementById("errStep8");
+        const checks = Array.from(document.querySelectorAll(".rule-check"));
+        if (checks.some((c) => !c.checked)) {
+          err.textContent = "✨ 請詳閱並勾選同意所有仙境公約條款！";
+          triggerShake(rulesListEl);
+          return;
+        }
+        err.textContent = "";
+
+        const finalDept = state.dept === "其他" ? state.otherDept : state.dept;
+        const notes = document.getElementById("inputNotes").value.trim() || "無";
+        const randCode = Math.random().toString(36).substring(2, 6).toUpperCase();
+        const vipCode = `ALICE-1222-${randCode}`;
+
+        const now = new Date();
+        const timestamp = `${now.getFullYear()}/${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
+
+        const record = {
+          timestamp,
+          vipCode,
+          dept: finalDept,
+          className: state.className,
+          studentId: state.studentId,
+          name: state.name,
+          phone: state.phone,
+          email: state.email,
+          gender: state.gender,
+          feeStatus: state.feeStatus,
+          feeAmount: state.feeAmount,
+          giftOption: state.giftOption,
+          diet: state.diet,
+          allergy: state.allergy || "無",
+          dressConfirmed: "是",
+          notes
+        };
 
         saveLocalRegistration(record);
-        const synced = await syncToGoogleSheets(record);
-
-        btn.disabled = false;
-        btn.textContent = "🎄 施展魔法・完成報名並領取邀請函";
+        syncToGoogleSheet(record);
+        updateAdminBadge();
 
         renderInvitation(record);
         playMagicOpen();
         goToStep(9);
         launchConfetti();
-        showToast(synced ? "🎉 報名成功！已自動匯入 Google 試算表" : "🎉 報名成功！專屬燙金邀請函已生成");
+        showToast("報名成功");
       });
 
-      // ==================== STEP 9: INVITATION CARD & 1080x1560 PNG DOWNLOAD ====================
+      // ==================== STEP 9: SEALED ENVELOPE & INVITATION CARD ====================
+      const sealedEnvelope = document.getElementById("sealedEnvelope");
+      const openLetterBtn = document.getElementById("openLetterBtn");
+      const envelopeWrap = document.getElementById("envelopeWrap");
+      const inviteRevealWrap = document.getElementById("inviteRevealWrap");
+      let isEnvelopeOpening = false;
+
+      function openWonderlandLetter() {
+        if (isEnvelopeOpening) return;
+        isEnvelopeOpening = true;
+        playMagicOpen();
+        sealedEnvelope.classList.add("opening");
+        openLetterBtn.disabled = true;
+
+        setTimeout(() => {
+          envelopeWrap.classList.add("hidden");
+          inviteRevealWrap.classList.remove("hidden");
+          inviteRevealWrap.classList.add("flex", "letter-unfold");
+          launchConfetti();
+        }, 650);
+      }
+
+      sealedEnvelope.addEventListener("click", openWonderlandLetter);
+      openLetterBtn.addEventListener("click", openWonderlandLetter);
+
       function renderInvitation(rec) {
+        isEnvelopeOpening = false;
+        sealedEnvelope.classList.remove("opening");
+        openLetterBtn.disabled = false;
+        envelopeWrap.classList.remove("hidden");
+        inviteRevealWrap.classList.add("hidden");
+        inviteRevealWrap.classList.remove("flex", "letter-unfold");
+
+        document.getElementById("envRecipientName").textContent = rec.name;
+        document.getElementById("envRecipientSub").textContent = `${rec.dept} ／ ${rec.className} ／ ${rec.studentId}`;
         document.getElementById("invName").textContent = rec.name;
         document.getElementById("invIdentity").textContent = `${rec.dept} ／ ${rec.className} ／ ${rec.studentId}`;
         document.getElementById("invCode").textContent = rec.vipCode;
@@ -1981,147 +2229,6 @@ function doGet(e) {
       });
       vipCard.addEventListener("mouseleave", () => {
         vipCard.style.transform = "rotateY(0deg) rotateX(0deg)";
-      });
-
-      function roundRect(ctx, x, y, w, h, r) {
-        ctx.beginPath();
-        ctx.moveTo(x + r, y);
-        ctx.arcTo(x + w, y, x + w, y + h, r);
-        ctx.arcTo(x + w, y + h, x, y + h, r);
-        ctx.arcTo(x, y + h, x, y, r);
-        ctx.arcTo(x, y, x + w, y, r);
-        ctx.closePath();
-      }
-
-      document.getElementById("downloadInviteBtn").addEventListener("click", () => {
-        playClick();
-        const c = document.createElement("canvas");
-        c.width = 1080;
-        c.height = 1560;
-        const ctx = c.getContext("2d");
-
-        const bg = ctx.createLinearGradient(0, 0, 1080, 1560);
-        bg.addColorStop(0, "#0b1126");
-        bg.addColorStop(0.5, "#151c3b");
-        bg.addColorStop(1, "#0c2a26");
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, 1080, 1560);
-
-        for (let i = 0; i < 65; i++) {
-          ctx.beginPath();
-          ctx.arc(Math.random() * 1080, Math.random() * 1560, Math.random() * 3.5 + 1, 0, Math.PI * 2);
-          ctx.fillStyle = i % 3 === 0 ? "rgba(242,207,126,0.55)" : "rgba(255,255,255,0.45)";
-          ctx.fill();
-        }
-
-        const cx = 75, cy = 80, cw = 930, ch = 1400;
-        const pg = ctx.createLinearGradient(cx, cy, cx + cw, cy + ch);
-        pg.addColorStop(0, "#fffdf7");
-        pg.addColorStop(0.55, "#f9efd8");
-        pg.addColorStop(1, "#f1dfb8");
-        ctx.fillStyle = pg;
-        roundRect(ctx, cx, cy, cw, ch, 38);
-        ctx.fill();
-
-        ctx.strokeStyle = "#c49234";
-        ctx.lineWidth = 5;
-        roundRect(ctx, cx + 28, cy + 28, cw - 56, ch - 56, 24);
-        ctx.stroke();
-
-        ctx.strokeStyle = "rgba(158,115,34,0.55)";
-        ctx.lineWidth = 2.5;
-        ctx.setLineDash([10, 7]);
-        roundRect(ctx, cx + 44, cy + 44, cw - 88, ch - 88, 16);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        ctx.font = "bold 34px serif";
-        ctx.fillStyle = "#a61c31"; ctx.fillText("♥", cx + 68, cy + 92);
-        ctx.fillStyle = "#0b1126"; ctx.fillText("♠", cx + cw - 98, cy + 92);
-        ctx.fillStyle = "#0b1126"; ctx.fillText("♣", cx + 68, cy + ch - 68);
-        ctx.fillStyle = "#a61c31"; ctx.fillText("♦", cx + cw - 98, cy + ch - 68);
-
-        ctx.textAlign = "center";
-        ctx.fillStyle = "#92400e";
-        ctx.font = 'bold 24px "Noto Sans TC", sans-serif';
-        ctx.fillText("✦ ALICE'S CHRISTMAS WONDERLAND VIP ✦", 540, 195);
-
-        ctx.fillStyle = "#8a1326";
-        ctx.font = '900 62px "Noto Serif TC", serif';
-        ctx.fillText("《愛麗不理 聖誕有你》", 540, 285);
-
-        ctx.beginPath();
-        ctx.arc(540, 425, 96, 0, Math.PI * 2);
-        ctx.fillStyle = "#111834";
-        ctx.fill();
-        ctx.lineWidth = 6;
-        ctx.strokeStyle = "#d4a442";
-        ctx.stroke();
-        ctx.font = "86px sans-serif";
-        ctx.fillText(formState.gender === "男" ? "🤵" : "👗", 540, 456);
-
-        const finalDept = formState.dept === "其他" ? `其他(${formState.otherDept})` : formState.dept;
-        ctx.fillStyle = "#3b1d0c";
-        ctx.font = 'bold 46px "Noto Serif TC", serif';
-        ctx.fillText(`親愛的 ${formState.name}`, 540, 595);
-
-        ctx.fillStyle = "#57534e";
-        ctx.font = '28px "Noto Sans TC", sans-serif';
-        ctx.fillText(`${finalDept} ／ ${formState.className} ／ ${formState.studentId}`, 540, 648);
-
-        ctx.fillStyle = "rgba(254, 243, 199, 0.8)";
-        ctx.strokeStyle = "rgba(196, 146, 52, 0.5)";
-        ctx.lineWidth = 2.5;
-        roundRect(ctx, 155, 700, 770, 470, 24);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.textAlign = "left";
-        const lx = 195;
-        ctx.fillStyle = "#8a1326";
-        ctx.font = 'bold 30px "Noto Sans TC", sans-serif';
-        ctx.fillText(`🎫 專屬編號：${formState.vipCode}`, lx, 765);
-
-        ctx.fillStyle = "#292524";
-        ctx.font = '27px "Noto Sans TC", sans-serif';
-        ctx.fillText("🗓️ 活動日期：12/22 (二) 17:30-21:30", lx, 830);
-        ctx.fillText("📍 活動地點：高科大 建工校區 中正堂", lx, 890);
-        ctx.fillText("💳 繳費日期：12/5(六)--12/14(一) 各系系辦", lx, 950);
-        ctx.fillStyle = "#a61c31";
-        ctx.font = 'bold 28px "Noto Sans TC", sans-serif';
-        ctx.fillText(`💰 應繳金額：NT$ ${formState.feeAmount}（${formState.feeStatus}）`, lx, 1010);
-
-        ctx.fillStyle = "#292524";
-        ctx.font = '26px "Noto Sans TC", sans-serif';
-        ctx.fillText(`🎁 交換禮物：${formState.giftOption}`, lx, 1072);
-        ctx.fillText(`🍰 供餐飲食：${formState.diet}（過敏原：${formState.allergy}）`, lx, 1130);
-
-        ctx.fillStyle = "#57534e";
-        ctx.font = 'bold 24px "Noto Serif TC", serif';
-        ctx.fillText("高科大聯合聖誕晚會籌備團隊 敬邀", 165, 1300);
-        ctx.font = '21px "Noto Sans TC", sans-serif';
-        ctx.fillStyle = "#92400e";
-        ctx.fillText("請記得穿著 Dress Code 規定服裝出席喔！", 165, 1340);
-
-        ctx.beginPath();
-        ctx.arc(845, 1310, 62, 0, Math.PI * 2);
-        ctx.fillStyle = "#a61c31";
-        ctx.fill();
-        ctx.lineWidth = 5;
-        ctx.strokeStyle = "#6b0f1d";
-        ctx.stroke();
-
-        ctx.textAlign = "center";
-        ctx.fillStyle = "#f2cf7e";
-        ctx.font = "bold 22px sans-serif";
-        ctx.fillText("ALICE", 845, 1305);
-        ctx.fillText("12/22", 845, 1332);
-
-        const link = document.createElement("a");
-        link.download = `愛麗不理聖誕有你_邀請函_${formState.name}.png`;
-        link.href = c.toDataURL("image/png");
-        link.click();
-        showToast("📸 已開始下載高畫質邀請函！");
       });
 
       document.getElementById("restartFormBtn").addEventListener("click", () => {
@@ -2302,13 +2409,24 @@ function doGet(e) {
         showToast("🎉 已下載綁定雲端網址的 index.html！請直接上傳覆蓋 GitHub 檔案");
       });
 
-      document.getElementById("copyGasCodeBtn").addEventListener("click", async () => {
+      document.getElementById("copyGasCodeBtn").addEventListener("click", () => {
+        const ta = document.createElement("textarea");
+        ta.value = GAS_SCRIPT_TEMPLATE;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
         try {
-          await navigator.clipboard.writeText(GAS_SCRIPT_TEMPLATE);
+          document.execCommand("copy");
           showToast("📋 已複製最新雙向同步 Apps Script 腳本！");
         } catch (e) {
-          showToast("複製失敗，請手動選取複製");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(GAS_SCRIPT_TEMPLATE).then(() => {
+              showToast("📋 已複製最新雙向同步 Apps Script 腳本！");
+            }).catch(() => showToast("複製失敗，請手動選取複製"));
+          }
         }
+        document.body.removeChild(ta);
       });
 
       // Export UTF-8 BOM CSV for Excel
